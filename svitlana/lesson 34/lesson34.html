@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 34</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --red:#c8362d;--red-dk:#9e2820;--red-lt:#fdf1f0;
+      --dark:#2e2e2e;--mid:#5f5f5f;--grey:#f5f5f3;--border:#dedede;--white:#fff;
+      --green:#2a6e1a;--blue:#1a3a5c;--amber:#b06a00;--purple:#6a1a8c;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'DM Sans',sans-serif;background:#fff;color:var(--dark);line-height:1.6;}
+
+    .hdr{background:var(--dark);color:#fff;padding:52px 48px 44px;position:relative;overflow:hidden;}
+    .hdr::before{content:'6';position:absolute;right:36px;top:50%;transform:translateY(-50%);
+      font-family:'Playfair Display',serif;font-size:200px;font-weight:900;
+      color:rgba(255,255,255,0.04);line-height:1;pointer-events:none;}
+    .hdr-eye{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:10px;}
+    .hdr-title{font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,52px);font-weight:900;line-height:1.05;}
+    .hdr-sub{font-size:15px;color:rgba(255,255,255,0.45);margin-top:6px;}
+    .hdr-meta{display:flex;flex-wrap:wrap;gap:28px;margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.1);}
+    .hdr-chip{font-family:'DM Mono',monospace;font-size:11px;color:rgba(255,255,255,0.45);}
+    .hdr-chip strong{color:#fff;}
+
+    .wrap{max-width:940px;margin:0 auto;padding:0 44px 80px;}
+
+    /* SECTION */
+    .ed{border-top:2.5px solid var(--red);margin-top:44px;}
+    .ed-hdr{display:flex;align-items:center;gap:18px;padding:14px 0 0;cursor:pointer;user-select:none;}
+    .ed-tag{background:var(--dark);color:#fff;font-family:'DM Mono',monospace;font-size:9px;
+      letter-spacing:2.5px;text-transform:uppercase;padding:7px 14px;white-space:nowrap;flex-shrink:0;}
+    .ed-title{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;flex:1;}
+    .ed-toggle{color:var(--mid);font-size:16px;margin-left:8px;transition:transform .3s;}
+    .ed.closed .ed-toggle{transform:rotate(-90deg);}
+    .ed-body{padding:22px 0 8px;}
+    .ed.closed .ed-body{display:none;}
+
+    /* EXERCISE */
+    .ex{margin-bottom:26px;}
+    .ex-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+    .ex-num{background:var(--red);color:#fff;font-family:'DM Mono',monospace;font-size:10px;
+      font-weight:700;width:22px;height:22px;border-radius:50%;display:inline-flex;
+      align-items:center;justify-content:center;flex-shrink:0;}
+    .ex-ltr{font-family:'DM Mono',monospace;font-size:11px;font-weight:700;color:var(--red);flex-shrink:0;width:18px;}
+    .ex-instr{font-size:14px;font-weight:500;color:var(--dark);flex:1;}
+    .ex-src{font-family:'DM Mono',monospace;font-size:9px;color:var(--mid);background:var(--grey);
+      padding:3px 9px;border-radius:2px;white-space:nowrap;margin-left:auto;}
+
+    /* INPUT */
+    input[type=text]{border:none;border-bottom:1.5px solid var(--border);background:transparent;
+      font-family:'DM Sans',sans-serif;font-size:14px;color:var(--dark);padding:2px 5px;outline:none;transition:border-color .2s;}
+    input[type=text]:focus{border-bottom-color:var(--red);}
+    textarea.warea{width:100%;min-height:180px;border:1.5px solid var(--border);border-radius:3px;
+      padding:14px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--dark);
+      background:#fff;resize:vertical;outline:none;line-height:1.85;}
+    textarea.warea:focus{border-color:var(--red);}
+
+    /* LISTS */
+    ol.nl{list-style:none;padding:0;margin:8px 0;counter-reset:c;}
+    ol.nl li{display:flex;align-items:baseline;gap:10px;padding:8px 0;
+      border-bottom:1px solid var(--border);font-size:14px;color:var(--mid);counter-increment:c;}
+    ol.nl li::before{content:counter(c);font-family:'DM Mono',monospace;font-size:10px;
+      color:var(--red);font-weight:700;flex-shrink:0;width:18px;}
+    ol.nl li:last-child{border-bottom:none;}
+    ol.alpha{list-style:lower-alpha;padding-left:20px;margin:8px 0;}
+    ol.alpha li{font-size:14px;color:var(--mid);padding:7px 0;border-bottom:1px solid var(--border);}
+    ol.alpha li:last-child{border-bottom:none;}
+
+    /* REVEAL */
+    .rev-btn{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;
+      background:none;border:1px solid var(--border);color:var(--mid);padding:5px 14px;
+      border-radius:2px;cursor:pointer;margin-top:10px;transition:all .2s;display:inline-block;}
+    .rev-btn:hover{border-color:var(--red);color:var(--red);}
+    .rev-body{display:none;margin-top:10px;}
+    .rev-body.open{display:block;}
+    .ans-box{background:var(--grey);border-left:3px solid var(--red);padding:12px 16px;font-size:13px;}
+    .ans-box .ak{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--mid);margin-bottom:8px;}
+    .ans-box ol,.ans-box ul{padding-left:18px;}
+    .ans-box li{padding:3px 0;color:var(--mid);}
+    .ans-box li strong{color:var(--red-dk);}
+    .ans-box p{color:var(--mid);font-size:13px;line-height:1.7;}
+
+    /* NOTE */
+    .note{background:var(--grey);border-left:3px solid var(--border);padding:10px 14px;
+      font-size:13px;color:var(--mid);margin:10px 0;line-height:1.6;}
+    .note.red{border-left-color:var(--red);}
+    .note.blue{border-left-color:var(--blue);}
+    .note.amber{border-left-color:var(--amber);}
+
+    /* WORD BOX */
+    .wbox{border:1.5px solid var(--border);border-radius:3px;padding:10px 14px;margin:10px 0;
+      display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--grey);}
+    .wbox-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;
+      color:var(--mid);width:100%;margin-bottom:4px;}
+    .chip{background:var(--dark);color:#fff;font-size:12px;font-weight:500;padding:4px 11px;border-radius:2px;white-space:nowrap;}
+
+    /* GRAMMAR BOX */
+    .g-box{border:1px solid var(--border);border-top:2px solid var(--red);border-radius:0 0 3px 3px;overflow:hidden;margin:14px 0;}
+    .g-head{background:var(--dark);color:#fff;padding:9px 16px;display:flex;align-items:center;justify-content:space-between;}
+    .g-head span{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:600;}
+    .g-head .g-ref{font-size:9px;opacity:.5;font-weight:400;}
+    .g-body{background:#fff;padding:16px;}
+    .g-row{display:flex;gap:10px;padding:5px 0;border-bottom:1px dotted var(--border);font-size:14px;align-items:baseline;}
+    .g-row:last-child{border-bottom:none;}
+    .g-plus{color:var(--green);font-weight:700;flex-shrink:0;width:14px;}
+    .g-minus{color:var(--red-dk);font-weight:700;flex-shrink:0;width:14px;}
+    .g-q{color:var(--blue);font-weight:700;flex-shrink:0;width:14px;}
+    .g-ex{font-style:italic;color:var(--blue);}
+    .g-ex strong{font-weight:700;}
+    .g-note{font-size:13px;color:var(--mid);line-height:1.65;margin:6px 0;}
+
+    /* GRAMMAR TABLES */
+    .gram-tbl{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0;}
+    .gram-tbl th{background:var(--dark);color:#fff;padding:7px 12px;text-align:left;font-size:11px;}
+    .gram-tbl td{padding:7px 12px;border:1px solid var(--border);color:var(--mid);}
+    .gram-tbl td.subj{font-weight:600;color:var(--dark);}
+    .gram-tbl td.aux{color:var(--red-dk);font-weight:700;}
+    .gram-tbl td.gt{color:var(--blue);font-weight:700;}
+    .gram-tbl td.verb{color:var(--green);font-style:italic;font-weight:600;}
+    .gram-tbl-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0;}
+
+    /* MATCH TABLE */
+    .match-tbl{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0;}
+    .match-tbl th{background:var(--dark);color:#fff;padding:8px 14px;text-align:left;font-size:11px;}
+    .match-tbl td{padding:9px 14px;border-bottom:1px solid var(--border);color:var(--mid);}
+    .match-tbl tr:last-child td{border-bottom:none;}
+    .match-tbl tr:hover td{background:var(--grey);}
+    .match-tbl .qn{font-family:'DM Mono',monospace;font-size:11px;color:var(--red);font-weight:700;width:28px;}
+    .match-tbl .ans-col{width:70px;text-align:center;}
+
+    /* IMAGE PLACEHOLDER */
+    .img-ph{border:2px dashed var(--border);border-radius:3px;background:var(--grey);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      color:var(--mid);text-align:center;padding:20px;}
+    .img-ph .ph-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;margin-top:6px;}
+
+    /* AUDIO PLACEHOLDER */
+    .audio-ph{background:var(--dark);padding:14px 18px;margin:12px 0;display:flex;align-items:center;gap:14px;}
+    .audio-ph .ap-icon{font-size:20px;}
+    .audio-ph .ap-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.5);}
+    .audio-ph .ap-title{font-size:13px;color:#fff;font-weight:600;}
+
+    /* VIDEO PLACEHOLDER */
+    .vid-ph{position:relative;padding-bottom:56.25%;border-radius:3px;overflow:hidden;background:var(--dark);margin:14px 0;}
+    .vid-ph-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:rgba(255,255,255,0.35);}
+    .vid-ph-inner .vi-icon{font-size:36px;margin-bottom:8px;}
+    .vid-ph-inner .vi-lbl{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;}
+
+    /* TRAVEL CARD (yellow) */
+    .travel-card{background:#fff9e0;border:1px solid #d4bc3a;border-radius:3px;padding:16px;font-size:14px;color:var(--dark);line-height:1.9;}
+    .travel-card .tc-title{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:#a59837;margin-bottom:10px;}
+
+    /* EMAIL CARDS */
+    .email-card{border:1px solid var(--border);border-radius:3px;overflow:hidden;font-size:14px;margin:10px 0;}
+    .ec-hdr{background:var(--grey);padding:8px 14px;border-bottom:1px solid var(--border);font-size:12px;color:var(--mid);}
+    .ec-body{padding:14px 16px;color:var(--mid);line-height:1.85;}
+    .ec-body p{margin-bottom:8px;}
+    .ec-body p:last-child{margin-bottom:0;}
+    .ec-body .gt{font-weight:700;color:var(--dark);}
+
+    /* REPLY (blue-grey card) */
+    .reply-card{background:#f0f4f8;border:1px solid #b0c4de;border-radius:10px;padding:14px 16px;font-size:14px;color:var(--dark);line-height:1.85;margin:10px 0;max-width:420px;margin-left:auto;}
+
+    /* CHAT BUBBLES */
+    .chat-pair{margin:10px 0;}
+    .chat-from{font-family:'DM Mono',monospace;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;}
+    .chat-bubble{border-radius:12px;padding:12px 16px;font-size:14px;line-height:1.7;max-width:480px;}
+    .chat-karl .chat-from{color:var(--blue);}
+    .chat-karl .chat-bubble{background:#e8f0f8;color:var(--dark);border-bottom-left-radius:3px;}
+    .chat-alex .chat-from{color:var(--green);text-align:right;}
+    .chat-alex .chat-bubble{background:#e8f5e3;color:var(--dark);margin-left:auto;border-bottom-right-radius:3px;}
+
+    /* TABS */
+    .tabs{border:1px solid var(--border);border-radius:3px;overflow:hidden;margin:14px 0;}
+    .tab-bar{display:flex;background:var(--grey);border-bottom:1px solid var(--border);}
+    .t-btn{flex:1;padding:12px;border:none;background:transparent;cursor:pointer;
+      font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;color:var(--mid);
+      border-bottom:2.5px solid transparent;transition:all .2s;}
+    .t-btn:hover{background:rgba(0,0,0,0.03);}
+    .t-btn.on{color:var(--dark);background:#fff;border-bottom-color:var(--red);}
+    .t-body{display:none;padding:20px;}
+    .t-body.on{display:block;}
+
+    /* CALENDAR TABLE */
+    .cal-tbl{width:100%;border-collapse:collapse;font-size:12px;margin:12px 0;}
+    .cal-tbl th{background:var(--dark);color:#fff;padding:7px 10px;text-align:center;font-size:10px;letter-spacing:0.5px;}
+    .cal-tbl th:first-child{text-align:left;width:80px;}
+    .cal-tbl td{padding:8px 10px;border:1px solid var(--border);color:var(--mid);vertical-align:top;}
+    .cal-tbl td:first-child{font-weight:700;color:var(--dark);background:var(--grey);font-size:10px;text-transform:uppercase;letter-spacing:0.5px;}
+    .cal-tbl .cancelled{color:var(--red-dk);text-decoration:line-through;font-style:italic;}
+    .cal-tbl .highlight{color:var(--blue);font-weight:600;}
+    .cal-tbl .note-cell{font-size:11px;font-style:italic;color:var(--mid);}
+
+    /* CHECKBOX GRID */
+    .cbx-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 24px;margin:12px 0;}
+    .cbx-item{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mid);cursor:pointer;padding:4px 0;}
+    .cbx-item input[type=checkbox]{width:16px;height:16px;accent-color:var(--red);flex-shrink:0;}
+
+    /* DIARY TABLE */
+    .diary-tbl{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0;}
+    .diary-tbl th{background:var(--dark);color:#fff;padding:8px 12px;text-align:center;font-size:11px;}
+    .diary-tbl th:first-child{text-align:left;width:90px;}
+    .diary-tbl td{padding:10px 12px;border:1px solid var(--border);color:var(--mid);vertical-align:top;min-height:48px;}
+    .diary-tbl td:first-child{font-weight:600;color:var(--dark);background:var(--grey);font-size:12px;}
+    .diary-tbl .given{color:var(--blue);font-style:italic;font-size:12px;}
+    .diary-tbl input[type=text]{width:100%;}
+
+    /* UNIT DIVIDER */
+    .unit-div{background:var(--dark);color:#fff;padding:24px 44px;margin:56px -44px 0;position:relative;overflow:hidden;}
+    .unit-div::before{content:'5.1';position:absolute;right:32px;top:50%;transform:translateY(-50%);
+      font-family:'Playfair Display',serif;font-size:120px;font-weight:900;color:rgba(255,255,255,0.04);line-height:1;pointer-events:none;}
+    .ud-eye{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:6px;}
+    .ud-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:900;}
+    .ud-sub{font-size:13px;color:rgba(255,255,255,0.5);margin-top:4px;}
+
+    /* REVISION SCENARIOS */
+    .scenario-grid{display:grid;gap:10px;margin:14px 0;}
+    .scenario-card{border:1px solid var(--border);border-radius:3px;padding:12px 16px;font-size:14px;}
+    .sc-n{font-family:'DM Mono',monospace;font-size:10px;color:var(--red);font-weight:700;margin-bottom:5px;}
+    .sc-problem{color:var(--mid);margin-bottom:8px;}
+    .sc-input{display:flex;gap:12px;align-items:baseline;color:var(--mid);font-size:13px;}
+    .sc-lbl{font-weight:600;color:var(--dark);flex-shrink:0;width:120px;}
+
+    /* WARM-UP SCENARIOS */
+    .wu-scenarios{display:grid;gap:12px;margin:14px 0;}
+    .wu-s{border:1px solid var(--border);border-radius:3px;padding:14px 16px;}
+    .ws-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--red);font-weight:700;margin-bottom:6px;}
+    .ws-scene{font-size:14px;color:var(--dark);font-weight:500;margin-bottom:10px;line-height:1.5;}
+    .ws-row{display:flex;gap:10px;align-items:baseline;margin-top:6px;}
+    .ws-lbl{font-size:12px;color:var(--mid);font-weight:600;flex-shrink:0;width:180px;}
+
+    /* TWO COL */
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;}
+
+    @media(max-width:700px){
+      .wrap{padding:0 16px 60px;}.hdr{padding:32px 20px;}.hdr::before{display:none;}
+      .gram-tbl-wrap,.two-col,.cbx-grid{grid-template-columns:1fr;}
+      .unit-div{margin:40px -16px 0;padding:20px 16px;}
+    }
+
+    /* ROLE CARDS */
+    .role-card{background:#f4f4f2;border:1px solid var(--border);border-top:3px solid var(--red);border-radius:0 0 4px 4px;overflow:hidden;margin:12px 0;}
+    .role-card.b{border-top-color:var(--blue);}
+    .rc-head{padding:14px 18px 4px;}
+    .rc-eye{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--red);font-weight:700;}
+    .role-card.b .rc-eye{color:var(--blue);}
+    .rc-title{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--dark);margin-top:2px;}
+    .rc-body{padding:8px 18px 18px;font-size:13px;color:var(--mid);line-height:1.7;}
+    .rc-body ul{padding-left:18px;margin:6px 0;}
+    .rc-model{color:var(--blue);font-style:italic;}
+    .rc-tbl{width:100%;border-collapse:collapse;background:#fff;font-size:13px;}
+    .rc-tbl td{padding:7px 12px;border:1px solid #c9c9c5;color:var(--mid);}
+    .rc-tbl td:first-child{font-weight:600;color:var(--dark);width:150px;}
+
+    /* FLOW INFOGRAPHIC */
+    .flow{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:12px 0;}
+    .flow-step{background:#fff;border:1px solid var(--border);border-top:3px solid var(--red);padding:12px 10px;text-align:center;font-size:13px;color:var(--mid);}
+    .flow-step .fs-ico{font-size:34px;line-height:1.2;margin-bottom:6px;}
+    .flow-step .fs-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--red);font-weight:700;}
+    .pv-lbl{display:inline-block;border:1.5px solid var(--red);color:var(--red);font-size:10px;font-family:'DM Mono',monospace;padding:0 6px;margin:0 2px;vertical-align:middle;}
+
+    .unit-div.u62::before{content:'6.2';}
+    .unit-div.u63::before{content:'6.3';}
+  </style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-eye">Unit 6 · Products</div>
+  <div class="hdr-title">Lesson 34</div>
+  <div class="hdr-sub">6.3 — Describing a production process · Present Simple Passive</div>
+  <div class="hdr-meta">
+    <div class="hdr-chip"><strong>Business Partner A2</strong></div>
+    <div class="hdr-chip">BP pp.60–63 · Grammar reference p.110</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+
+
+<!-- ══════════════════════════════════════════
+     UNIT DIVIDER — 6.3
+══════════════════════════════════════════ -->
+<div class="unit-div u63">
+  <div>
+    <div class="ud-eye">Unit 6 · Products</div>
+    <div class="ud-title">6.3 — The Production Process</div>
+    <div class="ud-sub">Can write a short description of a production process</div>
+  </div>
+</div>
+
+  <!-- ══════════════════════════════════════════
+       WARM-UP — Word from a Word
+  ══════════════════════════════════════════ -->
+  <div class="ed" id="s-wu-lw">
+    <div class="ed-hdr" onclick="toggle('s-wu-lw')">
+      <div class="ed-tag">Warm-up</div>
+      <div class="ed-title">Word from a Word 🔤</div>
+      <span class="ed-toggle">▾</span>
+    </div>
+    <div class="ed-body">
+
+      <div class="note red" style="margin-bottom:16px;">
+        Make as many English words as you can from the letters of this word. You can use each letter only <strong>as many times as it appears</strong>. Words must have <strong>3 or more</strong> letters. You have <strong>3 minutes</strong>! ⏱️
+      </div>
+
+      <!-- Letter tiles -->
+      <div id="lw-tiles" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0 18px;"></div>
+
+      <textarea class="warea" id="lw-input" style="min-height:110px;" placeholder="Write your words here: man, fan, train…"></textarea>
+
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px;">
+        <button class="rev-btn" style="margin:0;" onclick="lwCheck()">Check ✓</button>
+        <span id="lw-score" style="font-family:'DM Mono',monospace;font-size:13px;color:var(--dark);"></span>
+      </div>
+      <div id="lw-result" style="margin-top:10px;font-size:14px;line-height:2;"></div>
+
+      <button class="rev-btn" onclick="reveal('lw-ans')">show possible words ▾</button>
+      <div class="rev-body" id="lw-ans">
+        <div class="ans-box"><div class="ak">Possible words</div>
+          <p><strong>3 letters:</strong> man, can, fan, ran, tan, run, fun, gun, nut, cut, cat, rat, art, car, far, fat, mat, tag, rag, rug, mug, tug, aim, arm, air, rim, tin, fin, fig, guru</p>
+          <p><strong>4 letters:</strong> aunt, rain, gain, main, grin, ring, ruin, turn, unit, tuna, gift, fact, farm, fair, cart, trim, grim, mint, raft, rant</p>
+          <p><strong>5 letters:</strong> train, giant, magic, fruit, craft, grant, faint, unfair,</p>
+          <p><strong>6+ letters:</strong> guitar, acting, facing, caring, curing, tuning, unfair, curtain, frantic, Martian</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+<!-- ══ LEAD-IN — 6.3 ══ -->
+<div class="ed" id="s-li63">
+  <div class="ed-hdr" onclick="toggle('s-li63')">
+    <div class="ed-tag">Lead-in</div>
+    <div class="ed-title">The Supply Chain</div>
+    <span class="ed-toggle">▾</span>
+  </div>
+  <div class="ed-body">
+    <div class="ex">
+      <div class="ex-head">
+        <span class="ex-num">1</span>
+        <span class="ex-instr">Look at the supply chain for cotton clothes. Complete the infographic with the words in the box.</span>
+        <span class="ex-src">BP p.62</span>
+      </div>
+      <div class="wbox">
+        <div class="wbox-lbl">Words</div>
+        <span class="chip">clothes manufacturer</span><span class="chip" style="text-decoration:line-through;opacity:.5;">cotton farmer</span>
+        <span class="chip">cotton supplier</span><span class="chip">customer</span>
+        <span class="chip">distribution centre</span><span class="chip">retail store</span>
+      </div>
+      <div class="flow">
+        <div class="flow-step"><div class="fs-ico">🌱</div><div class="fs-num">1</div><em style="color:var(--blue);">cotton farmer</em></div>
+        <div class="flow-step"><div class="fs-ico">🤝</div><div class="fs-num">2</div><input type="text" style="width:100%;"></div>
+        <div class="flow-step"><div class="fs-ico">🏭</div><div class="fs-num">3</div><input type="text" style="width:100%;"></div>
+        <div class="flow-step"><div class="fs-ico">🚚</div><div class="fs-num">4</div><input type="text" style="width:100%;"></div>
+        <div class="flow-step"><div class="fs-ico">🏬</div><div class="fs-num">5</div><input type="text" style="width:100%;"></div>
+        <div class="flow-step"><div class="fs-ico">🛍️</div><div class="fs-num">6</div><input type="text" style="width:100%;"></div>
+      </div>
+      <button class="rev-btn" onclick="reveal('u63-1')">show answers ▾</button>
+      <div class="rev-body" id="u63-1">
+        <div class="ans-box"><div class="ak">Answers</div>
+          <p>2.<strong>cotton supplier</strong> · 3.<strong>clothes manufacturer</strong> · 4.<strong>distribution centre</strong> · 5.<strong>retail store</strong> · 6.<strong>customer</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ READING — 6.3 ══ -->
+<div class="ed" id="s-rd63">
+  <div class="ed-hdr" onclick="toggle('s-rd63')">
+    <div class="ed-tag">Reading</div>
+    <div class="ed-title">Our Story: Environment and Ethics</div>
+    <span class="ed-toggle">▾</span>
+  </div>
+  <div class="ed-body">
+
+    <!-- Article -->
+    <div class="two-col" style="align-items:start;">
+      <div class="email-card" style="margin:0;">
+        <div class="ec-hdr" style="background:var(--red-lt);"><strong style="font-size:17px;color:var(--dark);">Our story: environment and ethics</strong></div>
+        <div class="ec-body">
+          <p>You know our T-shirts feel great and look good on you. But do you know how we make them? One hundred percent of our cotton <strong>is grown</strong> on organic farms in India. The farmers <strong>are paid</strong> a fair price for their cotton. We work hard to protect the environment and be ethical.</p>
+          <p>Our T-shirts <strong>are designed</strong> by our creative team. They <strong>are made</strong> in Morocco and <strong>are produced</strong> to the highest standards. No dangerous chemicals <strong>are used</strong> in the process. And the packaging <strong>is made</strong> from recycled materials. Our popular T-shirts <strong>are sold</strong> all over the world. Want to know more about our supply chain?</p>
+          <p><u style="color:var(--blue);">Click here</u></p>
+        </div>
+      </div>
+      
+    </div>
+
+    <!-- Ex 2A -->
+    <div class="ex" style="margin-top:16px;">
+      <div class="ex-head">
+        <span class="ex-num">2</span>
+        <span class="ex-ltr">A</span>
+        <span class="ex-instr">Read the text. Why do you think the company describes the supply chain?</span>
+        <span class="ex-src">BP p.62</span>
+      </div>
+      <input type="text" style="width:100%;max-width:520px;" placeholder="I think they want to show…">
+      <button class="rev-btn" onclick="reveal('u63-2a')">show answer ▾</button>
+      <div class="rev-body" id="u63-2a">
+        <div class="ans-box"><div class="ak">Possible answer</div>
+          <p>To show customers that their T-shirts are <strong>ethical</strong> and <strong>good for the environment</strong> — so people trust the brand and want to buy them.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ex 2B -->
+    <div class="ex">
+      <div class="ex-head">
+        <span class="ex-ltr">B</span>
+        <span class="ex-instr">Read the text again and answer the questions.</span>
+      </div>
+      <ol class="nl">
+        <li>Where is the cotton from?<br><input type="text" style="width:100%;max-width:480px;margin-top:5px;"></li>
+        <li>Who designs the T-shirts?<br><input type="text" style="width:100%;max-width:480px;margin-top:5px;"></li>
+        <li>Where are the T-shirts produced?<br><input type="text" style="width:100%;max-width:480px;margin-top:5px;"></li>
+        <li>What is special about the packaging?<br><input type="text" style="width:100%;max-width:480px;margin-top:5px;"></li>
+      </ol>
+      <button class="rev-btn" onclick="reveal('u63-2b')">show answers ▾</button>
+      <div class="rev-body" id="u63-2b">
+        <div class="ans-box"><div class="ak">Answers</div>
+          <ol>
+            <li>From <strong>organic farms in India</strong>.</li>
+            <li>Their <strong>creative team</strong>.</li>
+            <li>In <strong>Morocco</strong>.</li>
+            <li>It <strong>is made from recycled materials</strong>.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ex 2C -->
+    <div class="ex">
+      <div class="ex-head">
+        <span class="ex-ltr">C</span>
+        <span class="ex-instr">Match the words in the box with their verb forms in bold in the text.</span>
+      </div>
+      <table class="match-tbl" style="max-width:420px;">
+        <tbody>
+          <tr><td>design</td><td class="ans-col"><input type="text" style="width:130px;"></td></tr>
+          <tr><td>grow</td><td class="ans-col"><input type="text" style="width:130px;"></td></tr>
+          <tr><td>make (x2)</td><td class="ans-col"><input type="text" style="width:130px;"></td></tr>
+          <tr><td>pay</td><td class="ans-col"><input type="text" style="width:130px;"></td></tr>
+          <tr><td>produce</td><td class="ans-col"><input type="text" style="width:130px;"></td></tr>
+          <tr><td>sell</td><td class="ans-col"><input type="text" style="width:130px;"></td></tr>
+          <tr><td>use</td><td class="ans-col"><input type="text" style="width:130px;"></td></tr>
+        </tbody>
+      </table>
+      <button class="rev-btn" onclick="reveal('u63-2c')">show answers ▾</button>
+      <div class="rev-body" id="u63-2c">
+        <div class="ans-box"><div class="ak">Answers</div>
+          <p>design – <strong>are designed</strong> · grow – <strong>is grown</strong> · make – <strong>are made / is made</strong> · pay – <strong>are paid</strong> · produce – <strong>are produced</strong> · sell – <strong>are sold</strong> · use – <strong>are used</strong></p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══ GRAMMAR — 6.3 ══ -->
+<div class="ed" id="s-gr63">
+  <div class="ed-hdr" onclick="toggle('s-gr63')">
+    <div class="ed-tag">Grammar</div>
+    <div class="ed-title">Present Simple Passive</div>
+    <span class="ed-toggle">▾</span>
+  </div>
+  <div class="ed-body">
+
+    <!-- Communicative grammar box -->
+    <div class="g-box">
+      <div class="g-head">
+        <span>Describing production — Present Simple Passive</span>
+        <span class="g-ref">→ Grammar reference p.110</span>
+      </div>
+      <div class="g-body" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px 24px;">
+        <div>
+          <p class="g-note" style="color:var(--red);font-weight:600;">Regular forms</p>
+          <div class="g-row"><span class="g-ex">Our T-shirts <strong>are designed by</strong> our creative team.</span></div>
+          <div class="g-row"><span class="g-ex">No dangerous chemicals <strong>are used</strong> in the process.</span></div>
+          <div class="g-row"><span class="g-ex">They <strong>are produced</strong> to the highest standard.</span></div>
+        </div>
+        <div>
+          <p class="g-note" style="color:var(--red);font-weight:600;">Irregular forms</p>
+          <div class="g-row"><span class="g-ex">Our cotton <strong>is grown</strong> on organic farms in India.</span></div>
+          <div class="g-row"><span class="g-ex">The farmers <strong>are paid</strong> a fair price.</span></div>
+          <div class="g-row"><span class="g-ex">They <strong>are made in</strong> Morocco.</span></div>
+          <div class="g-row"><span class="g-ex">Our packaging <strong>is made from</strong> recycled materials.</span></div>
+          <div class="g-row"><span class="g-ex">Our T-shirts <strong>are sold</strong> all over the world.</span></div>
+        </div>
+      </div>
+    </div>
+  
+
+    <!-- Ex 3 -->
+    <div class="ex" style="margin-top:20px;">
+      <div class="ex-head">
+        <span class="ex-num">3</span>
+        <span class="ex-instr">Use the Present Simple Passive to complete the sentences about some ethical products.</span>
+        <span class="ex-src">BP p.63</span>
+      </div>
+     
+      <ol class="nl">
+        <li>This denim jacket <input type="text" style="width:120px;"> (make) from sixty percent organic cotton.</li>
+        <li>The workers in our shoe factory <input type="text" style="width:120px;"> (pay) a fair wage.</li>
+        <li>No animal products <input type="text" style="width:120px;"> (use) to make our products.</li>
+        <li>All our fruit <input type="text" style="width:120px;"> (grow) on organic farms.</li>
+        <li>This chair <input type="text" style="width:120px;"> (design) to be recycled.</li>
+        <li>These eco-friendly tablet sleeves <input type="text" style="width:120px;"> (sell) in three colours.</li>
+      </ol>
+      <button class="rev-btn" onclick="reveal('u63-3')">show answers ▾</button>
+      <div class="rev-body" id="u63-3">
+        <div class="ans-box"><div class="ak">Answers</div>
+          <p>1.<strong>is made</strong> · 2.<strong>are paid</strong> · 3.<strong>are used</strong> · 4.<strong>is grown</strong> · 5.<strong>is designed</strong> · 6.<strong>are sold</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ex 4 -->
+    <div class="ex">
+      <div class="ex-head">
+        <span class="ex-num">4</span>
+        <span class="ex-instr">Rewrite the sentences in the Present Simple Passive.</span>
+      </div>
+      <ol class="nl">
+        <li><div>We make these mobile phone covers from recycled plastic.<br>
+          These mobile phone covers <input type="text" style="width:120px;"> from recycled plastic.</div></li>
+        <li><div>We do not use chemicals to produce our organic coffee.<br>
+          No chemicals <input type="text" style="width:120px;"> to produce our organic coffee.</div></li>
+        <li><div>We produce our chocolate from local beans grown on the island.<br>
+          Our chocolate <input type="text" style="width:120px;"> from local beans grown on the island.</div></li>
+        <li><div>We give ten percent of our profits to children's charities.<br>
+          Ten percent of our profits <input type="text" style="width:120px;"> to children's charities.</div></li>
+        <li><div>Local farmers deliver the organic meat to your door.<br>
+          The organic meat <input type="text" style="width:120px;"> to your door by local farmers.</div></li>
+        <li><div>We buy ninety-five percent of our tea from ethical suppliers.<br>
+          Ninety-five percent of our tea <input type="text" style="width:120px;"> from ethical suppliers.</div></li>
+      </ol>
+      <button class="rev-btn" onclick="reveal('u63-4')">show answers ▾</button>
+      <div class="rev-body" id="u63-4">
+        <div class="ans-box"><div class="ak">Answers</div>
+          <p>1.<strong>are made</strong> · 2.<strong>are used</strong> · 3.<strong>is produced</strong> · 4.<strong>is given</strong> · 5.<strong>is delivered</strong> · 6.<strong>is bought</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grammar Reference 6.3 -->
+    <div style="border-top:2px dashed var(--border);margin:24px 0 16px;padding-top:4px;">
+      <p style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--mid);">Grammar Reference — p.110</p>
+    </div>
+
+    <div class="g-box">
+      <div class="g-head"><span>6.3 — Describing production: Present Simple Passive</span></div>
+      <div class="g-body">
+        <p class="g-note">We often use the <strong>Present Simple Passive</strong> to describe products, processes and procedures, e.g. a manufacturing or production process.<br>
+          <span class="g-ex">The cotton <strong>is grown</strong> in India. Then, it <strong>is sent</strong> to the factory.</span></p>
+        <p class="g-note">It is formed with the verb <strong>be</strong> + <strong>past participle</strong>. (For a list of past participles, see p.114.)</p>
+
+        <div class="gram-tbl-wrap">
+          <div>
+            <p style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--mid);margin-bottom:8px;">Positive: Singular</p>
+            <table class="gram-tbl">
+              <thead><tr><th>Object</th><th>is</th><th>past participle</th><th></th></tr></thead>
+              <tbody>
+                <tr><td class="subj">The cotton</td><td class="aux" rowspan="3">is</td><td class="gt">grown</td><td class="verb">in India.</td></tr>
+                <tr><td class="subj">Our coffee</td><td class="gt">sold</td><td class="verb">direct to you.</td></tr>
+                <tr><td class="subj">The T-shirt</td><td class="gt">made</td><td class="verb">in Morocco.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <p style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--mid);margin-bottom:8px;">Positive: Plural</p>
+            <table class="gram-tbl">
+              <thead><tr><th>Object</th><th>are</th><th>past participle</th><th></th></tr></thead>
+              <tbody>
+                <tr><td class="subj">Our clothes</td><td class="aux" rowspan="3">are</td><td class="gt">made</td><td class="verb">with 100 percent organic cotton.</td></tr>
+                <tr><td class="subj">Farmers</td><td class="gt">paid</td><td class="verb">a fair price.</td></tr>
+                <tr><td class="subj">The beans</td><td class="gt">shipped</td><td class="verb">to our warehouse.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p class="g-note" style="margin-top:12px;">We use the Present Simple Passive when it is <strong>not necessary to know</strong> who does an action, or when we <strong>don't know</strong> who does the action. The subject/doer is not important, so the emphasis changes to the <strong>object</strong>.</p>
+
+        <div style="background:#fff;border:1px solid var(--border);padding:12px 16px;font-size:14px;line-height:2.2;color:var(--dark);margin:10px 0;">
+          <div><strong>Active:</strong> <span class="pv-lbl">subject</span> <strong>Farmers</strong> grow <span class="pv-lbl">object</span> <strong>the cotton</strong> in India.</div>
+          <div><strong>Passive:</strong> <span class="pv-lbl">object</span> <strong>The cotton</strong> is grown in India. <span style="color:var(--mid);font-size:12px;">(no subject)</span></div>
+          <div style="border-top:1px dashed var(--border);margin-top:6px;padding-top:6px;"><strong>Active:</strong> <span class="pv-lbl">subject</span> <strong>We</strong> pay <span class="pv-lbl">object</span> <strong>farmers</strong> a fair price.</div>
+          <div><strong>Passive:</strong> <span class="pv-lbl">object</span> <strong>Farmers</strong> are paid a fair price. <span style="color:var(--mid);font-size:12px;">(no subject)</span></div>
+        </div>
+
+        <p class="g-note">We can use <strong>by</strong> when we want to say who does an action. However, the emphasis is still on the object.</p>
+        <div style="background:#fff;border:1px solid var(--border);padding:12px 16px;font-size:14px;line-height:2.2;color:var(--dark);margin:10px 0;">
+          <div><strong>Active:</strong> <span class="pv-lbl">subject</span> <strong>Our creative team</strong> design <span class="pv-lbl">object</span> <strong>the shoes</strong>.</div>
+          <div><strong>Passive:</strong> <span class="pv-lbl">object</span> <strong>The shoes</strong> are designed <strong>by</strong> <span class="pv-lbl">subject</span> <strong>our creative team</strong>.</div>
+        </div>
+        <p class="g-note">In the passive sentence the main focus is the <strong>object</strong> (<em>the shoes</em>) and it comes first. In the active sentence the <strong>subject</strong> (<em>our creative team</em>) is the main focus and it comes first.</p>
+      </div>
+    </div>
+
+    <!-- Ref Ex 1 -->
+    <div class="ex">
+      <div class="ex-head">
+        <span class="ex-num">1</span>
+        <span class="ex-instr">Choose the correct option to complete the sentences.</span>
+        <span class="ex-src">p.110</span>
+      </div>
+      <ol class="nl">
+        <li>These oranges <input type="text" style="width:100px;"> <em style="font-size:12px;">(grow / are grown)</em> by farmers in Spain.</li>
+        <li>No animal products <input type="text" style="width:100px;"> <em style="font-size:12px;">(use / are used)</em> in our restaurant.</li>
+        <li>The company <input type="text" style="width:100px;"> <em style="font-size:12px;">(makes / is made)</em> the jeans from organic cotton.</li>
+        <li>We <input type="text" style="width:100px;"> <em style="font-size:12px;">(sell / are sold)</em> our eggs direct to the customer.</li>
+        <li>Our factory workers <input type="text" style="width:100px;"> <em style="font-size:12px;">(pay / are paid)</em> higher wages than in other factories.</li>
+        <li>No sugar <input type="text" style="width:100px;"> <em style="font-size:12px;">(add / is added)</em> to produce our fresh fruit juices.</li>
+        <li>The packaging <input type="text" style="width:100px;"> <em style="font-size:12px;">(produced / is produced)</em> from recycled materials.</li>
+        <li>We <input type="text" style="width:100px;"> <em style="font-size:12px;">(buy / are bought)</em> all our products from ethical suppliers.</li>
+      </ol>
+      <button class="rev-btn" onclick="reveal('u63-ref1')">show answers ▾</button>
+      <div class="rev-body" id="u63-ref1">
+        <div class="ans-box"><div class="ak">Answers</div>
+          <p>1.<strong>are grown</strong> · 2.<strong>are used</strong> · 3.<strong>makes</strong> · 4.<strong>sell</strong> · 5.<strong>are paid</strong> · 6.<strong>is added</strong> · 7.<strong>is produced</strong> · 8.<strong>buy</strong></p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══ WRITING — 6.3 ══ -->
+<div class="ed" id="s-wr63">
+  <div class="ed-hdr" onclick="toggle('s-wr63')">
+    <div class="ed-tag">Writing</div>
+    <div class="ed-title">Our Direct Trade Coffee</div>
+    <span class="ed-toggle">▾</span>
+  </div>
+  <div class="ed-body">
+    <div class="ex">
+      <div class="ex-head">
+        <span class="ex-num">5</span>
+        <span class="ex-instr">Write a description of direct trade coffee for a company website. Use Present Simple active and passive forms. Use the pictures and phrases to help you.</span>
+        <span class="ex-src">BP p.63</span>
+      </div>
+
+      <div class="flow">
+        <div class="flow-step"><div class="fs-ico">👨‍🌾</div><div class="fs-num">FARMER</div></div>
+        <div class="flow-step"><div class="fs-ico">⚙️</div><div class="fs-num">MILL</div></div>
+        <div class="flow-step"><div class="fs-ico">🚢</div><div class="fs-num">SHIPPING</div></div>
+        <div class="flow-step"><div class="fs-ico">☕</div><div class="fs-num">ROASTING</div></div>
+        <div class="flow-step"><div class="fs-ico">🚐</div><div class="fs-num">DELIVERED TO YOU</div></div>
+      </div>
+
+      <ol class="nl">
+        <li><em>We / buy / all our coffee direct / farmers / Colombia</em></li>
+        <li><em>We / visit / farms / every year</em></li>
+        <li><em>No dangerous chemicals / use / produce your coffee</em></li>
+        <li><em>We / use / quality beans / our speciality coffee</em></li>
+        <li><em>The farmers / pay / guaranteed minimum price / their coffee beans</em></li>
+        <li><em>The beans / deliver to / mill / then / ship to / our headquarters</em></li>
+        <li><em>We / roast and pack / the beans here</em></li>
+        <li><em>We only / sell / our fresh coffee directly / you</em></li>
+      </ol>
+      <div class="note blue" style="font-size:13px;"><em>We buy all our coffee direct from farmers in Colombia. We visit …</em></div>
+
+      <div class="email-card">
+        <div class="ec-hdr" style="background:var(--red-lt);"><strong>Our Direct Trade Coffee</strong></div>
+        <div class="ec-body" style="padding:0;">
+          <textarea class="warea" style="border:none;min-height:200px;" placeholder="We buy all our coffee direct from farmers in Colombia…"></textarea>
+        </div>
+      </div>
+
+      <button class="rev-btn" onclick="reveal('u63-5')">show model answer ▾</button>
+      <div class="rev-body" id="u63-5">
+        <div class="ans-box"><div class="ak">Model answer</div>
+          <p>We buy all our coffee direct from farmers in Colombia. We visit the farms every year. No dangerous chemicals <strong>are used</strong> to produce your coffee. We use quality beans for our speciality coffee. The farmers <strong>are paid</strong> a guaranteed minimum price for their coffee beans. The beans <strong>are delivered</strong> to the mill and then they <strong>are shipped</strong> to our headquarters. We roast and pack the beans here. We only sell our fresh coffee directly to you.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div><!-- /wrap -->
+
+<script>
+function toggle(id){
+  const el=document.getElementById(id);
+  el.classList.toggle('closed');
+  el.querySelector('.ed-toggle').textContent=el.classList.contains('closed')?'▸':'▾';
+}
+function reveal(id){
+  const el=document.getElementById(id);
+  el.classList.toggle('open');
+  const btn=el.previousElementSibling;
+  const open=el.classList.contains('open');
+  btn.textContent=open
+    ?btn.textContent.replace('show','hide').replace('▾','▴')
+    :btn.textContent.replace('hide','show').replace('▴','▾');
+}
+function tab(btn,group,id){
+  const wrapper=btn.closest('.tabs');
+  wrapper.querySelectorAll('.t-btn').forEach(b=>b.classList.remove('on'));
+  wrapper.querySelectorAll('.t-body').forEach(c=>c.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById(group+'-'+id).classList.add('on');
+}
+  (function(){
+    const LW_WORD = 'MANUFACTURING';   // ← зміни слово тут
+    const tiles = document.getElementById('lw-tiles');
+    LW_WORD.split('').forEach(ch => {
+      const t = document.createElement('span');
+      t.textContent = ch;
+      t.style.cssText = "width:42px;height:48px;display:inline-flex;align-items:center;justify-content:center;background:var(--dark);color:#fff;font-family:'Playfair Display',serif;font-size:24px;font-weight:900;border-bottom:3px solid var(--red);border-radius:3px;";
+      tiles.appendChild(t);
+    });
+
+    function canMake(word){
+      const pool = {};
+      for (const c of LW_WORD.toLowerCase()) pool[c] = (pool[c] || 0) + 1;
+      for (const c of word){
+        if (!pool[c]) return false;
+        pool[c]--;
+      }
+      return true;
+    }
+
+    window.lwCheck = function(){
+      const words = document.getElementById('lw-input').value
+        .toLowerCase().split(/[^a-z]+/).filter(w => w.length > 0);
+      const unique = [...new Set(words)];
+      const ok = [], bad = [], short = [];
+      unique.forEach(w => {
+        if (w.length < 3) short.push(w);
+        else if (canMake(w)) ok.push(w);
+        else bad.push(w);
+      });
+      document.getElementById('lw-score').innerHTML =
+        `✅ <strong>${ok.length}</strong> word${ok.length === 1 ? '' : 's'}`;
+      let html = '';
+      if (ok.length)    html += ok.map(w => `<span class="chip" style="background:#e8f5e3;border-color:var(--green);color:var(--green);">${w}</span>`).join(' ');
+      if (bad.length)   html += '<br><span style="font-size:12px;color:var(--mid);">Not enough letters: </span>' + bad.map(w => `<span class="chip" style="background:var(--red-lt);border-color:var(--red);color:var(--red);text-decoration:line-through;">${w}</span>`).join(' ');
+      if (short.length) html += '<br><span style="font-size:12px;color:var(--mid);">Too short: </span>' + short.map(w => `<span class="chip" style="opacity:.5;">${w}</span>`).join(' ');
+      document.getElementById('lw-result').innerHTML = html;
+    };
+  })();
+
+</script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+  const app = initializeApp({
+    databaseURL: "https://english-951-default-rtdb.europe-west1.firebasedatabase.app"
+  });
+  const db = getDatabase(app);
+
+  // ID уроку — міняй для кожного файлу
+  const LESSON_ID = "svitlana_lesson34";
+
+  // Зберігаємо при введенні
+ // Спочатку розкриваємо всі секції, потім ініціалізуємо поля
+document.querySelectorAll('.phase').forEach(p => p.classList.remove('collapsed'));
+
+document.querySelectorAll('input, textarea').forEach((el, i) => {
+  const key = `field_${i}`;
+
+    // Завантажуємо збережене
+    onValue(ref(db, `${LESSON_ID}/${key}`), snap => {
+if (snap.exists()) {
+  const val = snap.val();
+  if (document.activeElement !== el) el.value = val;
+}
+});
+  // Зберігаємо при зміні
+  el.addEventListener('input', () => {
+    set(ref(db, `${LESSON_ID}/${key}`), el.value);
+  });
+});
+</script>
+
+</body>
+</html>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Діагностичне заняття</title>
+<title>Diagnostic Lesson</title>
 <style>
   :root{
     --navy:#0e1a2b;
@@ -141,6 +141,8 @@
     padding:14px 16px;
     margin-bottom:14px;
   }
+  .reading-text p{margin:0 0 10px;}
+  .reading-text p:last-child{margin-bottom:0;}
 
   .vocab-grid{
     display:grid;
@@ -178,6 +180,7 @@
   }
   .video-frame-wrap{margin-top:12px;}
   iframe.yt{width:100%;aspect-ratio:16/9;border:none;border-radius:6px;display:none;}
+  .video-questions{margin-top:16px;}
 
   .reveal-btn{
     font-family:Arial,sans-serif;
@@ -213,7 +216,7 @@
 <body>
 
 <header>
-  <h1>Англійська — пробне заняття</h1>
+  <h1>English — Trial Lesson</h1>
 </header>
 
 <div class="tabs">
@@ -231,7 +234,7 @@
 
     <div class="phase open">
       <div class="phase-head" onclick="togglePhase(this)">
-        <span class="ph-title">Speaking · знайомство</span><span class="ph-meta"><span class="chevron">▶</span></span>
+        <span class="ph-title">Speaking · Getting to know you</span><span class="ph-meta"><span class="chevron">▶</span></span>
       </div>
       <div class="phase-body">
         <ul class="qlist">
@@ -247,7 +250,7 @@
 
     <div class="phase">
       <div class="phase-head" onclick="togglePhase(this)">
-        <span class="ph-title">Граматика · to be / have / present simple</span><span class="ph-meta"><span class="chevron">▶</span></span>
+        <span class="ph-title">Grammar · to be / have / present simple</span><span class="ph-meta"><span class="chevron">▶</span></span>
       </div>
       <div class="phase-body">
         <div class="grammar-item">1. She ___ (to be) a teacher. <input type="text"></div>
@@ -258,17 +261,17 @@
         <div class="grammar-item">6. He ___ (work) in a bank. <input type="text"></div>
         <div class="grammar-item">7. My sister ___ (not / have) a car. <input type="text"></div>
         <div class="grammar-item">8. ___ (this / be) your bag?</div>
-        <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Показати відповіді</button>
+        <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show answers</button>
         <div class="answer-key">1. is &nbsp; 2. have &nbsp; 3. don't live &nbsp; 4. Do &nbsp; 5. are &nbsp; 6. works &nbsp; 7. doesn't have &nbsp; 8. Is this</div>
       </div>
     </div>
 
     <div class="phase">
       <div class="phase-head" onclick="togglePhase(this)">
-        <span class="ph-title">Лексика · базові слова</span><span class="ph-meta"><span class="chevron">▶</span></span>
+        <span class="ph-title">Vocabulary · Basic words</span><span class="ph-meta"><span class="chevron">▶</span></span>
       </div>
       <div class="phase-body">
-        <p style="font-family:Arial,sans-serif;font-size:.9rem;color:var(--ink-dim);margin-top:0;">Перекладіть слова:</p>
+        <p style="font-family:Arial,sans-serif;font-size:.9rem;color:var(--ink-dim);margin-top:0;">Translate the words:</p>
         <div class="vocab-grid">
           <div>1. будинок <input type="text"></div>
           <div>2. родина <input type="text"></div>
@@ -279,34 +282,43 @@
           <div>7. погода <input type="text"></div>
           <div>8. місто <input type="text"></div>
         </div>
-        <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Показати відповіді</button>
+        <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show answers</button>
         <div class="answer-key">1. house &nbsp;2. family &nbsp;3. friend &nbsp;4. job/work &nbsp;5. car &nbsp;6. book &nbsp;7. weather &nbsp;8. city</div>
       </div>
     </div>
 
     <div class="phase">
       <div class="phase-head" onclick="togglePhase(this)">
-        <span class="ph-title">Читання</span><span class="ph-meta"><span class="chevron">▶</span></span>
+        <span class="ph-title">Reading</span><span class="ph-meta"><span class="chevron">▶</span></span>
       </div>
       <div class="phase-body">
         <div class="reading-text">
-          My name is Anna. I am 28 years old. I live in Lviv with my husband and our daughter. I work in a small shop. In the morning, I drink coffee and go to work. In the evening, I cook dinner and watch TV.
+          <p>There is a new café on my street. It is called "Morning Cup". It is small but very cosy. It has six tables, big windows and a lot of green plants.</p>
+          <p>The café is open every day from eight in the morning to eight in the evening. On Sundays, it opens at ten.</p>
+          <p>The owner is a young man. His name is Taras and he is 30 years old. He makes the coffee. His sister, Olya, makes the cakes. Her cakes are very good! My favourite is the apple cake.</p>
+          <p>The menu is not very big. There is coffee, tea, hot chocolate, cakes and sandwiches. A cappuccino costs 60 hryvnias.</p>
+          <p>I go there every morning before work. I usually have a cappuccino and a croissant. My friend Lena works near the café, so we sometimes have lunch there together.</p>
+          <p>Everybody on my street loves this café. It is always busy at lunchtime, so I go there early.</p>
         </div>
         <ul class="qlist">
-          <li>How old is Anna?</li>
-          <li>Where does she live?</li>
-          <li>What does she do in the morning?</li>
+          <li>What is the café called? What is it like?</li>
+          <li>What time does the café open on Sundays?</li>
+          <li>Who makes the cakes?</li>
+          <li>What does the writer usually have in the morning?</li>
+          <li>Why does the writer go to the café early?</li>
         </ul>
       </div>
     </div>
 
     <div class="phase">
       <div class="phase-head" onclick="togglePhase(this)">
-        <span class="ph-title">Відео</span><span class="ph-meta"><span class="chevron">▶</span></span>
+        <span class="ph-title">Video</span><span class="ph-meta"><span class="chevron">▶</span></span>
       </div>
       <div class="phase-body">
           <iframe width="560" height="315" src="https://www.youtube.com/embed/nuXyJazvm4U?si=H-zTaxpDPZCx0gNC" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        
+        <ul class="qlist video-questions">
+          <!-- A1 video questions -->
+        </ul>
       </div>
     </div>
   </div>
@@ -317,7 +329,7 @@
 
     <div class="phase open">
       <div class="phase-head" onclick="togglePhase(this)">
-        <span class="ph-title">Speaking · повсякденне життя</span><span class="ph-meta"><span class="chevron">▶</span></span>
+        <span class="ph-title">Speaking · Everyday life</span><span class="ph-meta"><span class="chevron">▶</span></span>
       </div>
       <div class="phase-body">
         <ul class="qlist">
@@ -333,7 +345,7 @@
 
     <div class="phase">
       <div class="phase-head" onclick="togglePhase(this)">
-        <span class="ph-title">Граматика · Past Simple / Present Continuous</span><span class="ph-meta"><span class="chevron">▶</span></span>
+        <span class="ph-title">Grammar · Past Simple / Present Continuous</span><span class="ph-meta"><span class="chevron">▶</span></span>
       </div>
       <div class="phase-body">
         <div class="grammar-item">1. Yesterday I ___ (go) to the cinema. <input type="text"></div>
@@ -343,14 +355,14 @@
         <div class="grammar-item">5. We ___ (visit) my grandmother last weekend. <input type="text"></div>
         <div class="grammar-item">6. He ___ (not / watch) TV now, he ___ (read) a book. <input type="text"></div>
         <div class="grammar-item">7. Did you ___ (see) that film?</div>
-        <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Показати відповіді</button>
+        <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show answers</button>
         <div class="answer-key">1. went &nbsp;2. is raining &nbsp;3. were &nbsp;4. hasn't finished &nbsp;5. visited &nbsp;6. isn't watching / is reading &nbsp;7. see</div>
       </div>
     </div>
 
     <div class="phase">
       <div class="phase-head" onclick="togglePhase(this)">
-        <span class="ph-title">Лексика · фрази</span><span class="ph-meta"><span class="chevron">▶</span></span>
+        <span class="ph-title">Vocabulary · Phrases</span><span class="ph-meta"><span class="chevron">▶</span></span>
       </div>
       <div class="phase-body">
         <div class="vocab-grid">
@@ -361,33 +373,45 @@
           <div>5. знижка <input type="text"></div>
           <div>6. вихідні <input type="text"></div>
         </div>
-        <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Показати відповіді</button>
+        <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show answers</button>
         <div class="answer-key">1. schedule &nbsp;2. trip/journey &nbsp;3. meeting &nbsp;4. shopping &nbsp;5. discount &nbsp;6. weekend</div>
       </div>
     </div>
 
     <div class="phase">
       <div class="phase-head" onclick="togglePhase(this)">
-        <span class="ph-title">Читання</span><span class="ph-meta"><span class="chevron">▶</span></span>
+        <span class="ph-title">Reading</span><span class="ph-meta"><span class="chevron">▶</span></span>
       </div>
       <div class="phase-body">
         <div class="reading-text">
-          Last weekend, my friends and I went to the mountains. We left early in the morning and arrived at the hotel around noon. The weather was perfect, so we decided to go hiking. In the evening, we made a fire and talked for hours. It was one of the best weekends I've had this year.
+          <p>Last month, I decided to try something crazy: a week without my smartphone. I wasn't happy with how much time I spent on it. Every evening I wanted to read a book, but instead I scrolled through Instagram until midnight.</p>
+          <p>So on Monday morning, I put my phone in a drawer and took out my old Nokia. It could only make calls and send text messages.</p>
+          <p>The first two days were really difficult. I didn't know what to do on the bus, so I just looked out of the window. At work, I felt nervous because I couldn't check my messages. On Tuesday I even got lost because I didn't have a map! I had to ask a stranger for directions.</p>
+          <p>But on Wednesday, things started to change. I read 50 pages of a book in one evening. I went to bed earlier and slept better. I called my grandmother and we talked for almost an hour. She was so surprised!</p>
+          <p>By the end of the week, I felt calmer and less tired than before. Of course, there were some problems too. I didn't see my friend's birthday photos, and I was late for a meeting because nobody could message me about the new time.</p>
+          <p>Now I'm using my smartphone again, but I'm trying to keep some new habits. I don't take it to bed, and I leave it at home when I go for a walk.</p>
         </div>
         <ul class="qlist">
-          <li>What did they do in the evening?</li>
-          <li>Why did they decide to go hiking?</li>
+          <li>Why did the writer decide to stop using a smartphone?</li>
+          <li>What phone did the writer use instead? What could it do?</li>
+          <li>What problems did the writer have in the first two days?</li>
+          <li>What changed on Wednesday?</li>
+          <li>What problems were there at the end of the week?</li>
+          <li>What new habits is the writer trying to keep?</li>
         </ul>
       </div>
     </div>
 
     <div class="phase">
       <div class="phase-head" onclick="togglePhase(this)">
-        <span class="ph-title">Відео</span><span class="ph-meta"><span class="chevron">▶</span></span>
+        <span class="ph-title">Video</span><span class="ph-meta"><span class="chevron">▶</span></span>
       </div>
       <div class="phase-body">
         <div class="video-slot">
           <iframe width="560" height="315" src="https://www.youtube.com/embed/gOMypAhVaXE?si=0zulk96BltO4tRGX" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <ul class="qlist video-questions">
+          <!-- A2 video questions -->
+        </ul>
       </div>
     </div>
   </div>
@@ -398,7 +422,7 @@
 
     <div class="phase open">
       <div class="phase-head" onclick="togglePhase(this)">
-        <span class="ph-title">Speaking · думки та досвід</span><span class="ph-meta"><span class="chevron">▶</span></span>
+        <span class="ph-title">Speaking · Opinions &amp; experience</span><span class="ph-meta"><span class="chevron">▶</span></span>
       </div>
       <div class="phase-body">
         <ul class="qlist">
@@ -414,7 +438,7 @@
 
     <div class="phase">
       <div class="phase-head" onclick="togglePhase(this)">
-        <span class="ph-title">Граматика · Present Perfect / умовні / зв'язки</span><span class="ph-meta"><span class="chevron">▶</span></span>
+        <span class="ph-title">Grammar · Present Perfect / Conditionals / Linkers</span><span class="ph-meta"><span class="chevron">▶</span></span>
       </div>
       <div class="phase-body">
         <div class="grammar-item">1. I ___ (never / be) to Japan. <input type="text"></div>
@@ -424,14 +448,14 @@
         <div class="grammar-item">5. By the time she arrived, we ___ (already / leave). <input type="text"></div>
         <div class="grammar-item">6. He said he ___ (call) me back later. <input type="text"></div>
         <div class="grammar-item">7. I'm used to ___ (work) late.</div>
-        <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Показати відповіді</button>
+        <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show answers</button>
         <div class="answer-key">1. have never been &nbsp;2. had &nbsp;3. As soon as / After &nbsp;4. that/which &nbsp;5. had already left &nbsp;6. would call &nbsp;7. working</div>
       </div>
     </div>
 
     <div class="phase">
       <div class="phase-head" onclick="togglePhase(this)">
-        <span class="ph-title">Лексика · колокації</span><span class="ph-meta"><span class="chevron">▶</span></span>
+        <span class="ph-title">Vocabulary · Collocations</span><span class="ph-meta"><span class="chevron">▶</span></span>
       </div>
       <div class="phase-body">
         <div class="vocab-grid">
@@ -442,34 +466,46 @@
           <div>5. брати на себе відповідальність <input type="text"></div>
           <div>6. йти на компроміс <input type="text"></div>
         </div>
-        <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Показати відповіді</button>
+        <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show answers</button>
         <div class="answer-key">1. make a decision &nbsp;2. achieve a goal &nbsp;3. cope with stress &nbsp;4. set a deadline &nbsp;5. take responsibility &nbsp;6. make a compromise</div>
       </div>
     </div>
 
     <div class="phase">
       <div class="phase-head" onclick="togglePhase(this)">
-        <span class="ph-title">Читання</span><span class="ph-meta"><span class="chevron">▶</span></span>
+        <span class="ph-title">Reading</span><span class="ph-meta"><span class="chevron">▶</span></span>
       </div>
       <div class="phase-body">
         <div class="reading-text">
-          Many people believe that working from home increases productivity, but the reality is more complicated. While some employees report fewer distractions and better focus, others struggle with isolation and find it harder to separate work from personal life. Companies are now experimenting with hybrid models, hoping to combine the benefits of both approaches.
+          <p>Most smartphones now have a feature that shows how many hours you have spent on your phone each day. For many people, the first time they see this number is a shock. Marta, a 34-year-old accountant, was sure she used her phone for about two hours a day. In fact, it was almost six. "Most of it wasn't even things I enjoyed," she admits. "It was just checking — the news, messages, social media — again and again."</p>
+          <p>Marta is not unusual. Experts say that many of us seriously underestimate our screen time, because we don't notice the dozens of short moments when we pick up the phone without thinking. Apps are designed to keep us scrolling: there is always another video, another post, another notification.</p>
+          <p>So what can we do about it? The most popular solution is to set limits. Phones can block certain apps after, say, thirty minutes a day. However, the results are mixed. Some people find limits really helpful, while others simply press "ignore" and carry on. As one psychologist puts it, "A limit only works if you actually want to change."</p>
+          <p>Other people have tried more creative methods. Some switch their screen to black and white, which makes apps look less attractive. Others keep their phone in another room while they work, or buy an old-fashioned alarm clock so the phone doesn't have to be next to the bed.</p>
+          <p>Marta has tried several of these ideas. She has deleted two social media apps and now checks the news only once, in the morning. Her screen time has dropped to about three hours a day. "It's still more than I'd like," she says, "but I've got my evenings back."</p>
+          <p>Perhaps the real question isn't how many hours we spend on our phones, but whether those hours make our lives better.</p>
         </div>
         <ul class="qlist">
-          <li>What is one disadvantage of working from home mentioned in the text?</li>
-          <li>What are companies trying to do now?</li>
+          <li>What surprised Marta when she checked her screen time?</li>
+          <li>Why do many people underestimate their screen time?</li>
+          <li>Do app limits always work? Why / why not?</li>
+          <li>What other methods do people use?</li>
+          <li>What has Marta changed, and what was the result?</li>
+          <li>What is the "real question", according to the author? How would you answer it?</li>
         </ul>
       </div>
     </div>
 
     <div class="phase">
       <div class="phase-head" onclick="togglePhase(this)">
-        <span class="ph-title">Відео</span><span class="ph-meta"><span class="chevron">▶</span></span>
+        <span class="ph-title">Video</span><span class="ph-meta"><span class="chevron">▶</span></span>
       </div>
       <div class="phase-body">
         <div class="video-slot">
           <iframe width="560" height="315" src="https://www.youtube.com/embed/7F1iJZr-p4E?si=Rf-OSLVavTAdCrvA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
           </div>
+        <ul class="qlist video-questions">
+          <!-- B1 video questions -->
+        </ul>
       </div>
     </div>
   </div>
@@ -480,7 +516,7 @@
 
     <div class="phase open">
       <div class="phase-head" onclick="togglePhase(this)">
-        <span class="ph-title">Speaking · аргументація</span><span class="ph-meta"><span class="chevron">▶</span></span>
+        <span class="ph-title">Speaking · Discussion &amp; argument</span><span class="ph-meta"><span class="chevron">▶</span></span>
       </div>
       <div class="phase-body">
         <ul class="qlist">
@@ -496,7 +532,7 @@
 
     <div class="phase">
       <div class="phase-head" onclick="togglePhase(this)">
-        <span class="ph-title">Граматика · інверсія, passive, складні зв'язки</span><span class="ph-meta"><span class="chevron">▶</span></span>
+        <span class="ph-title">Grammar · Inversion, Passive, Complex linkers</span><span class="ph-meta"><span class="chevron">▶</span></span>
       </div>
       <div class="phase-body">
         <div class="grammar-item">1. Not only ___ he late, but he also forgot the documents. <input type="text"></div>
@@ -506,14 +542,14 @@
         <div class="grammar-item">5. Had I known, I ___ (act) differently. <input type="text"></div>
         <div class="grammar-item">6. It's high time we ___ (make) a decision. <input type="text"></div>
         <div class="grammar-item">7. She would rather you ___ (not / mention) it.</div>
-        <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Показати відповіді</button>
+        <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show answers</button>
         <div class="answer-key">1. was &nbsp;2. will have been finished/will be finished &nbsp;3. Despite/Regardless of &nbsp;4. had known &nbsp;5. would have acted &nbsp;6. made &nbsp;7. didn't mention</div>
       </div>
     </div>
 
     <div class="phase">
       <div class="phase-head" onclick="togglePhase(this)">
-        <span class="ph-title">Лексика · ідіоми та формальна мова</span><span class="ph-meta"><span class="chevron">▶</span></span>
+        <span class="ph-title">Vocabulary · Idioms &amp; formal language</span><span class="ph-meta"><span class="chevron">▶</span></span>
       </div>
       <div class="phase-body">
         <div class="vocab-grid">
@@ -524,34 +560,47 @@
           <div>5. на перший погляд <input type="text"></div>
           <div>6. зрештою <input type="text"></div>
         </div>
-        <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Показати відповіді</button>
+        <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show answers</button>
         <div class="answer-key">1. weigh the pros and cons &nbsp;2. be on the same wavelength &nbsp;3. meet deadlines &nbsp;4. significant impact &nbsp;5. at first glance &nbsp;6. ultimately/in the end</div>
       </div>
     </div>
 
     <div class="phase">
       <div class="phase-head" onclick="togglePhase(this)">
-        <span class="ph-title">Читання</span><span class="ph-meta"><span class="chevron">▶</span></span>
+        <span class="ph-title">Reading</span><span class="ph-meta"><span class="chevron">▶</span></span>
       </div>
       <div class="phase-body">
         <div class="reading-text">
-          As artificial intelligence becomes more deeply embedded in everyday decision-making, questions about accountability are growing more urgent. Critics argue that organisations are quick to adopt automated systems but slow to establish clear lines of responsibility when those systems make mistakes. Proponents counter that the benefits, in efficiency and consistency, far outweigh the risks, provided proper oversight is in place.
+          <p>Not long ago, a fifteen-minute video was considered short. Today, many viewers lose patience if a clip lasts longer than thirty seconds. Platforms such as TikTok, Instagram Reels and YouTube Shorts have turned endless, fast-paced content into the default way millions of people relax, learn and even get their news. Unsurprisingly, this has sparked a heated debate: are these apps damaging our ability to concentrate?</p>
+          <p>Many teachers and parents are convinced they are. They describe students who struggle to read more than a few pages of a book, or who reach for their phones the moment a lesson slows down. Some psychologists argue that the constant stream of novelty trains the brain to expect a reward every few seconds, making slower, more demanding tasks feel unbearably dull by comparison.</p>
+          <p>Yet the evidence is less clear-cut than the headlines suggest. The popular claim that humans now have a shorter attention span than a goldfish, for instance, turns out to have no reliable scientific basis. Researchers point out that attention is not a single fixed quantity; it depends heavily on motivation and context. The same teenager who cannot focus on a textbook for ten minutes may happily spend three hours mastering a complex video game.</p>
+          <p>There is also a case to be made in favour of short formats. They have made information more accessible, given a platform to creators who would never have been noticed by traditional media, and helped people pick up practical skills — from cooking to coding — in bite-sized chunks.</p>
+          <p>Perhaps the more useful question is not whether short videos are harmful in themselves, but what they are replacing. Watching clips on the bus is one thing; watching them instead of sleeping, reading or talking to friends is quite another. As with most technologies, the problem may lie less in the tool than in how — and how much — we use it.</p>
+          <p>What seems certain is that the ability to focus deeply is becoming rarer, and therefore more valuable. Those who manage to protect it may find themselves at a real advantage.</p>
         </div>
         <ul class="qlist">
-          <li>What concern do critics raise about automated systems?</li>
-          <li>What condition do proponents attach to their argument?</li>
+          <li>How has our idea of a "short" video changed?</li>
+          <li>Why do some psychologists believe short videos affect concentration?</li>
+          <li>What does the author say about the "goldfish" claim?</li>
+          <li>What point does the video game example illustrate?</li>
+          <li>What benefits of short formats does the text mention?</li>
+          <li>According to the author, what is "the more useful question"?</li>
+          <li>Do you think your own attention span has changed? In what way?</li>
         </ul>
       </div>
     </div>
 
     <div class="phase">
       <div class="phase-head" onclick="togglePhase(this)">
-        <span class="ph-title">Відео</span><span class="ph-meta"><span class="chevron">▶</span></span>
+        <span class="ph-title">Video</span><span class="ph-meta"><span class="chevron">▶</span></span>
       </div>
       <div class="phase-body">
         <div class="video-slot">
           <iframe width="560" height="315" src="https://www.youtube.com/embed/2lxvNnGkdTo?si=AnI0EsOKyKtUUAvu" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
           </div>
+        <ul class="qlist video-questions">
+          <!-- B2 video questions -->
+        </ul>
       </div>
     </div>
   </div>

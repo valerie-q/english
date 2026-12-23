@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 4A — 4B</title>
+<style>
+:root{
+  --bg:#f4f8fc;--card:#fff;--text:#1a1f2e;--muted:#5a6070;--border:#d0dce8;
+  --navy:#1d2d50;--blue:#1a5090;--blue-light:#e8f2fb;--blue-border:#90b8e0;
+  --green:#2a8a5c;--green-light:#e8f5ee;
+  --teal:#0097b3;--teal-light:#e0f5f8;
+  --amber:#c8700a;--amber-light:#fef3e8;
+  --purple:#6b3fa0;--purple-light:#f0ebf8;
+  --red:#bb1919;--red-light:#fdeaea;
+  --shadow:0 2px 8px rgba(0,0,0,0.06);--radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;line-height:1.6;padding-bottom:60px;}
+.wrap{max-width:960px;margin:0 auto;padding:24px 32px;}
+
+.phase{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);margin-top:18px;overflow:hidden;box-shadow:var(--shadow);}
+.phase-head{cursor:pointer;display:flex;align-items:stretch;user-select:none;}
+.ph-stripe{width:6px;flex-shrink:0;}
+.ph-num{color:#fff;font-weight:800;font-size:0.95rem;padding:14px 18px;display:flex;align-items:center;justify-content:center;min-width:52px;}
+.ph-title{flex:1;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;}
+.ph-title h2{font-size:1rem;font-weight:700;color:var(--text);margin:0;}
+.pbadge{font-size:0.68rem;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:0.4px;background:var(--blue-light);color:var(--blue);}
+.arrow{color:var(--muted);font-size:0.9rem;transition:transform 0.25s;margin-left:10px;}
+.phase.collapsed .arrow{transform:rotate(-90deg);}
+.phase-body{padding:26px 32px 30px;}
+.phase.collapsed .phase-body{display:none;}
+
+.c-w   .ph-stripe,.c-w   .ph-num{background:#d43878;}
+.c-r   .ph-stripe,.c-r   .ph-num{background:var(--blue);}
+.c-v   .ph-stripe,.c-v   .ph-num{background:var(--purple);}
+.c-gr  .ph-stripe,.c-gr  .ph-num{background:var(--teal);}
+.c-gb  .ph-stripe,.c-gb  .ph-num{background:#1a4a3a;}
+.c-pr  .ph-stripe,.c-pr  .ph-num{background:var(--amber);}
+.c-spk .ph-stripe,.c-spk .ph-num{background:var(--green);}
+
+.box{background:var(--blue-light);border:1px solid var(--border);border-left:3px solid var(--navy);border-radius:8px;padding:14px 16px;margin:10px 0;}
+.box-green{background:var(--green-light);border-left-color:var(--green);}
+.box-teal{background:var(--teal-light);border-left-color:var(--teal);}
+.box-amber{background:var(--amber-light);border-left-color:var(--amber);}
+.box-purple{background:var(--purple-light);border-left-color:var(--purple);}
+.box-red{background:var(--red-light);border-left-color:var(--red);}
+.box-dark{background:#1d2d50;color:#fff;border:none;}
+.box-dark a{color:#a0d0f8;}
+
+input.gap{background:var(--blue-light);border:none;border-bottom:2px dotted var(--blue);color:var(--text);font-size:1rem;width:150px;padding:2px 4px;font-family:inherit;}
+input.gap:focus{outline:none;border-bottom:2px solid var(--blue);}
+input.gap-sm{width:80px;}
+input.gap-lg{width:200px;}
+
+textarea.write-area{width:100%;border:1px solid var(--border);border-radius:8px;padding:12px;font-family:inherit;font-size:0.93rem;resize:vertical;background:var(--card);color:var(--text);min-height:90px;}
+textarea.write-area:focus{outline:none;border-color:var(--blue);}
+
+.reveal-btn{background:var(--blue);border:none;color:#fff;padding:7px 18px;border-radius:6px;cursor:pointer;font-size:0.85rem;font-weight:600;margin:12px 0;transition:background 0.2s;display:inline-block;}
+.reveal-btn:hover{background:var(--navy);}
+.reveal-btn.green{background:var(--green);}
+.reveal-btn.green:hover{background:#1d6040;}
+
+.answer{display:none;background:var(--green-light);border-left:3px solid var(--green);padding:10px 14px;border-radius:4px;font-size:0.93rem;margin:8px 0;}
+.answer.show{display:block;}
+
+ol,ul{padding-left:22px;}
+li{margin:7px 0;}
+p{margin:8px 0;}
+h3{color:var(--text);font-size:0.95rem;font-weight:700;margin:18px 0 8px;}
+h4{font-size:0.8rem;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:1.5px;padding:5px 12px;border-radius:4px;display:inline-block;margin:16px 0 10px;}
+h4.blue{background:var(--blue);}
+h4.purple{background:var(--purple);}
+h4.teal{background:var(--teal);}
+h4.amber{background:var(--amber);}
+h4.green{background:var(--green);}
+h4.dark{background:var(--navy);}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:14px 0;}
+
+.speak-q{background:var(--green-light);border-left:3px solid var(--green);padding:10px 14px;margin:8px 0;border-radius:4px;font-size:0.95rem;}
+
+.ex-badge{display:inline-block;background:var(--navy);color:#fff;font-weight:800;font-size:0.85rem;padding:3px 10px;border-radius:6px;margin-right:8px;}
+
+.grammar-box{background:#1d2d50;color:#fff;border-radius:10px;padding:18px 22px;margin:14px 0;}
+.grammar-box h3{color:#a0d8f0;margin-top:0;font-size:0.9rem;}
+.grammar-box table{width:100%;border-collapse:collapse;margin-top:10px;font-size:0.9rem;}
+.grammar-box td,.grammar-box th{padding:8px 12px;border:1px solid #2d4070;text-align:left;}
+.grammar-box th{background:#2d4070;color:#a0d8f0;font-size:0.8rem;}
+.grammar-box .hl{color:#7dd8ff;font-weight:700;}
+
+/* GB REFERENCE */
+.gb-ref{background:#f0f4f8;border:1px solid var(--border);border-radius:8px;padding:16px 20px;margin:14px 0;font-size:0.9rem;line-height:1.9;}
+.gb-ref .rule{font-weight:700;color:var(--navy);margin-top:12px;margin-bottom:2px;}
+.gb-ref .rule:first-child{margin-top:0;}
+.gb-ref em{color:var(--blue);font-style:normal;font-weight:600;}
+.gb-ref .neg{color:var(--red);}
+
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0;}
+.story-card{border-radius:10px;overflow:hidden;box-shadow:var(--shadow);}
+.story-card.a{border:2px solid var(--blue);}
+.story-card.b{border:2px solid var(--purple);}
+.story-card .story-head{padding:14px 18px;color:#fff;font-size:0.85rem;font-weight:700;}
+.story-card.a .story-head{background:var(--blue);}
+.story-card.b .story-head{background:var(--purple);}
+.story-card .story-head .letter{font-size:2rem;font-weight:900;float:right;opacity:0.5;line-height:1;}
+.story-card .story-title{font-size:1.1rem;font-weight:900;line-height:1.2;margin-top:4px;}
+.story-card .story-body{padding:14px 18px;font-size:0.88rem;line-height:1.7;background:var(--card);}
+
+.future-skills{background:#e8f2fb;border:2px solid var(--blue);border-radius:10px;padding:14px 18px;margin:14px 0;}
+.future-skills .fs-label{font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--blue);margin-bottom:4px;}
+.future-skills .fs-title{font-size:1rem;font-weight:800;color:var(--navy);margin-bottom:8px;}
+
+.pron-word{display:inline-block;background:var(--amber-light);border:1px solid var(--amber);border-radius:6px;padding:4px 12px;font-size:0.95rem;font-weight:600;margin:4px;cursor:pointer;}
+
+/* VIDEO / AUDIO */
+.media-wrap{background:#0a0a0a;border-radius:10px;overflow:hidden;margin:12px 0;}
+.media-wrap video{width:100%;display:block;border-radius:10px;}
+.media-label{font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);padding:0 2px 6px;display:block;}
+
+/* MATCH exercise */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0;}
+.match-col{background:var(--blue-light);border-radius:8px;padding:14px 16px;}
+.match-col h5{font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:10px;}
+.match-col li{margin:6px 0;font-size:0.9rem;}
+
+footer{text-align:center;color:var(--muted);font-size:0.8rem;padding:20px 40px;border-top:1px solid var(--border);max-width:960px;margin:40px auto 0;}
+
+@media(max-width:700px){
+  .two-col,.story-grid,.match-grid{grid-template-columns:1fr;}
+  .wrap{padding:16px 16px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HEADER -->
+<div style="background:linear-gradient(135deg,#1d2d50 0%,#3a1060 100%);border-radius:14px;padding:28px 36px;color:#fff;display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;">
+  <div>
+    <div style="font-size:0.75rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#a090d8;margin-bottom:6px;">Unit 4 · Lesson A</div>
+    <div style="font-size:2.2rem;font-weight:900;line-height:1.1;">Hoax!</div>
+    <div style="font-size:0.85rem;color:#c0b0e8;margin-top:6px;"> Grammar · Pronunciation · Speaking</div>
+  </div>
+  <div style="font-size:5rem;opacity:0.12;font-weight:900;line-height:1;">4A</div>
+</div>
+
+<!-- ══ WARM-UP / VLOGS ══ -->
+<div class="phase c-w">
+  <div class="phase-head" onclick="toggle(this)">
+    <div class="ph-stripe"></div><div class="ph-num">W</div>
+    <div class="ph-title">
+      <h2>Warm-up </h2>
+      <div style="display:flex;align-items:center;gap:10px;"><span class="pbadge">speaking · video</span><span class="arrow">▼</span></div>
+    </div>
+  </div>
+  <div class="phase-body">
+
+    <img src="memes.png" style="width: 100%;">
+
+    <ol>
+      <li>You hear your alarm, turn it off "for five minutes" and wake up forty minutes later.</li>
+      <li>Your friend tells a really awkward joke in front of everyone.</li>
+      <li>Your boss says, "Can we talk? It's nothing serious."</li>
+      <li>You told a friend "I'm five minutes away", but you're still in bed.</li>
+      <li>You open your banking app two days before payday.</li>
+      <li>You said "I'll just watch one episode" at 11 p.m. It's now 4 a.m.</li>
+      <li>Someone spoils the ending of your favourite series.</li>
+      <li>Your teacher starts rage baiting you.</li>
+    </ol>
+   
+
+  </div>
+</div>
+
+
+
+
+
+<!-- ══ GRAMMAR ══ -->
+<div class="phase c-gr">
+  <div class="phase-head" onclick="toggle(this)">
+    <div class="ph-stripe"></div><div class="ph-num">GR</div>
+    <div class="ph-title">
+      <h2>Grammar — Past Plans and Intentions</h2>
+      <div style="display:flex;align-items:center;gap:10px;"><span class="pbadge" style="background:var(--teal-light);color:var(--teal);">grammar</span><span class="arrow">▼</span></div>
+    </div>
+  </div>
+  <div class="phase-body">
+
+    <h3><span class="ex-badge">4A</span> Read the sentences (a–d) and answer the questions.</h3>
+    <div class="box" style="font-size:0.93rem;line-height:2.1;">
+      <p><strong>a</strong> They <strong>planned to become</strong> rappers.</p>
+      <p><strong>b</strong> They hadn't <strong>intended to lie</strong> for so long, but things got out of control.</p>
+      <p><strong>c</strong> They <strong>thought they'd</strong> have a better chance of success if they were American.</p>
+      <p><strong>d</strong> They <strong>weren't expecting</strong> to become global superstars.</p>
+    </div>
+    <div class="two-col">
+      <div class="speak-q">1 Which two sentences are about <strong>personal plans</strong> made in the past?</div>
+      <div class="speak-q">2 Which two sentences are <strong>predictions</strong> made in the past?</div>
+    </div>
+    <button class="reveal-btn" onclick="show(this)">Show answers</button>
+    <div class="answer">1 Personal plans: <strong>a</strong> and <strong>b</strong> &nbsp;·&nbsp; 2 Predictions: <strong>c</strong> and <strong>d</strong></div>
+
+    <div class="grammar-box" style="margin-top:18px;">
+      <h3>Past plans and intentions — summary</h3>
+      <table>
+        <tr><th>Structure</th><th>Use</th><th>Example</th></tr>
+        <tr><td><span class="hl">planned / intended / hoped to</span></td><td>personal plan or intention in the past</td><td><em>They planned to become rappers.</em></td></tr>
+        <tr><td><span class="hl">was/were going to</span></td><td>plan that did or didn't happen</td><td><em>They were going to come clean.</em></td></tr>
+        <tr><td><span class="hl">meant to</span></td><td>plan in past (more in simple than continuous)</td><td><em>I meant to call you.</em></td></tr>
+        <tr><td><span class="hl">thought/expected + would</span></td><td>prediction made in the past</td><td><em>They thought they'd succeed.</em></td></tr>
+        <tr><td><span class="hl">wasn't/weren't expecting to</span></td><td>something that surprised you</td><td><em>They weren't expecting to be famous.</em></td></tr>
+      </table>
+    </div>
+
+    <h3 style="margin-top:18px;"><span class="ex-badge">4B</span> Answer the questions about the sentences in Ex 4A. Which use:</h3>
+    <div class="speak-q">1 the past continuous?</div>
+    <div class="speak-q">2 verb + the past form of <em>will</em>?</div>
+    <div class="speak-q">3 verb + <em>to</em> + infinitive?</div>
+    <button class="reveal-btn" onclick="show(this)">Show answers</button>
+    <div class="answer">1 Past continuous: <strong>d</strong> (weren't expecting) &nbsp;·&nbsp; 2 Past form of will: <strong>c</strong> (thought they'd) &nbsp;·&nbsp; 3 Verb + to + infinitive: <strong>a</strong> and <strong>b</strong></div>
+
+    <h3 style="margin-top:20px;"><span class="ex-badge">5A</span> Complete the sentences with your own ideas. Make some true and some false.</h3>
+    <ol style="font-size:0.93rem;">
+      <li style="margin-bottom:14px;">When I was a child, I planned to … but …<br><textarea class="write-area" rows="2" style="margin-top:6px;" placeholder="Write here..."></textarea></li>
+      <li style="margin-bottom:14px;">Years ago I thought I would … but of course …<br><textarea class="write-area" rows="2" style="margin-top:6px;" placeholder="Write here..."></textarea></li>
+      <li style="margin-bottom:14px;">When I first started learning English, I wasn't expecting …<br><textarea class="write-area" rows="2" style="margin-top:6px;" placeholder="Write here..."></textarea></li>
+      <li style="margin-bottom:4px;">One thing I intended to do last year was … but unfortunately …<br><textarea class="write-area" rows="2" style="margin-top:6px;" placeholder="Write here..."></textarea></li>
+    </ol>
+    <div class="box box-teal" style="margin-top:10px;font-size:0.9rem;"><strong>5B</strong> Read your sentences to a partner. Are your partner's sentences true or false? Guess!</div>
+
+  </div>
+</div>
+
+<!-- ══ GRAMMAR BANK ══ -->
+<div class="phase c-gb">
+  <div class="phase-head" onclick="toggle(this)">
+    <div class="ph-stripe"></div><div class="ph-num">GB</div>
+    <div class="ph-title">
+      <h2>Grammar Bank — Past Plans &amp; Intentions</h2>
+      <div style="display:flex;align-items:center;gap:10px;"><span class="pbadge" style="background:#e8f5ee;color:#1a5a30;">grammar bank</span><span class="arrow">▼</span></div>
+    </div>
+  </div>
+  <div class="phase-body">
+
+    <!-- REFERENCE -->
+    <h4 class="dark">Reference</h4>
+    <div class="gb-ref">
+      <div class="rule">was/were going to + infinitive</div>
+      Planned action in past (happened or didn't): <em>I was going to call you, but I was too busy.</em><br>
+      Negative: <span class="neg">wasn't/weren't going to</span>
+
+      <div class="rule">planned / hoped to + infinitive &nbsp;(also: was planning / hoping to)</div>
+      <em>I planned to visit last week, but I couldn't in the end.</em><br>
+      Negative: <span class="neg">wasn't planning to</span>
+
+      <div class="rule">meant to + infinitive</div>
+      Planned action (more in simple than continuous): <em>I meant to call you, but I forgot.</em><br>
+      Also used for accidents: <em>She didn't mean to break it.</em>&nbsp; Negative: <span class="neg">didn't mean to</span>
+
+      <div class="rule">intended to + infinitive &nbsp;(formal)</div>
+      <em>The doctor intended to see me, but had to cancel.</em>&nbsp; Negative: <span class="neg">didn't intend</span>
+
+      <div class="rule">thought/expected + it would be / they would + infinitive</div>
+      Prediction in the past: <em>I brought you because I thought it would be nice if you met my parents.</em>
+    </div>
+
+    <!-- PRACTICE 1 -->
+    <h3 style="margin-top:20px;"><span class="ex-badge">GB 1</span> Choose the correct options (a–c) to complete the sentences.</h3>
+    <ol style="font-size:0.93rem;line-height:2.3;">
+      <li>They didn't <select style="border:1px solid var(--border);border-radius:4px;padding:2px 8px;font-size:0.88rem;background:var(--blue-light);"><option value="">—</option><option>a meant to</option><option>b mean to</option><option>c mean</option></select> live a lie for so long.</li>
+      <li>He thought <select style="border:1px solid var(--border);border-radius:4px;padding:2px 8px;font-size:0.88rem;background:var(--blue-light);"><option value="">—</option><option>a there would be</option><option>b it will be</option><option>c it would be</option></select> possible to deceive everyone with his scheme.</li>
+      <li>He <select style="border:1px solid var(--border);border-radius:4px;padding:2px 8px;font-size:0.88rem;background:var(--blue-light);"><option value="">—</option><option>a was planning</option><option>b plans</option><option>c was planned</option></select> to become rich and famous, but it all went wrong.</li>
+      <li>They <select style="border:1px solid var(--border);border-radius:4px;padding:2px 8px;font-size:0.88rem;background:var(--blue-light);"><option value="">—</option><option>a were going</option><option>b were to be</option><option>c were going to</option></select> pretend to be other people.</li>
+      <li>I <select style="border:1px solid var(--border);border-radius:4px;padding:2px 8px;font-size:0.88rem;background:var(--blue-light);"><option value="">—</option><option>a was expecting to</option><option>b was expected</option><option>c am expecting to</option></select> meet my deadline, but I couldn't cope.</li>
+      <li>The manager <select style="border:1px solid var(--border);border-radius:4px;padding:2px 8px;font-size:0.88rem;background:var(--blue-light);"><option value="">—</option><option>a was intend to</option><option>b intended</option><option>c intended to</option></select> offer me a permanent contract.</li>
+      <li>We were <select style="border:1px solid var(--border);border-radius:4px;padding:2px 8px;font-size:0.88rem;background:var(--blue-light);"><option value="">—</option><option>a hoping that not to</option><option>b hoping not to</option><option>c not hoping</option></select> get stuck in traffic again.</li>
+      <li>She <select style="border:1px solid var(--border);border-radius:4px;padding:2px 8px;font-size:0.88rem;background:var(--blue-light);"><option value="">—</option><option>a intend not</option><option>b wasn't intended</option><option>c didn't intend</option></select> to be rude.</li>
+    </ol>
+    <button class="reveal-btn" onclick="show(this)">Show answers</button>
+    <div class="answer">1a meant to · 2c it would be · 3a was planning · 4c were going to · 5a was expecting to · 6c intended to · 7b hoping not to · 8c didn't intend</div>
+
+    <!-- PRACTICE 2 -->
+    <h3 style="margin-top:22px;"><span class="ex-badge">GB 2</span> Complete using <em>was/were going to</em> and a verb from the box.</h3>
+    <div class="box box-teal" style="font-size:0.9rem;margin-bottom:14px;">
+      arrive &nbsp;·&nbsp; make &nbsp;·&nbsp; send &nbsp;·&nbsp; tell &nbsp;·&nbsp; visit &nbsp;·&nbsp; walk &nbsp;·&nbsp; watch &nbsp;·&nbsp; wear
+    </div>
+    <ol style="font-size:0.93rem;line-height:2.5;">
+      <li>We <input class="gap-lg" placeholder="..."> a film about a hoax at the cinema, but there were no tickets left.</li>
+      <li><input class="gap-lg" placeholder="..."> the truth about their scheme or carry on living a lie?</li>
+      <li>They <input class="gap-lg" placeholder="..."> up a ridiculous excuse, but in the end they came clean.</li>
+      <li>I <input class="gap-lg" placeholder="..."> my jeans, but my friend told me to dress formally.</li>
+      <li><input class="gap-lg" placeholder="..."> or take a taxi home? I can give you a lift.</li>
+      <li>My mother <input class="gap-lg" placeholder="..."> me this weekend, but she was too busy to come.</li>
+      <li>I <input class="gap-lg" placeholder="..."> you the information by text, but it seems you already have it.</li>
+      <li><input class="gap-lg" placeholder="..."> at the airport today? I think they'll be stuck — the airport's closed because of the bad weather!</li>
+    </ol>
+    <button class="reveal-btn" onclick="show(this)">Show answers</button>
+    <div class="answer">
+      1 were going to watch · 2 Were you going to tell · 3 were going to make ·
+      4 was going to wear · 5 Were you going to walk · 6 was going to visit ·
+      7 was going to send · 8 Were they going to arrive
+    </div>
+
+    <!-- PRACTICE 3 -->
+    <h3 style="margin-top:22px;"><span class="ex-badge">GB 3</span> Match the sentence beginnings (1–10) with the endings (a–j).</h3>
+    <div class="match-grid">
+      <div class="match-col">
+        <h5>Beginnings</h5>
+        <ol style="font-size:0.9rem;line-height:2.0;">
+          <li>Sorry. I didn't mean to</li>
+          <li>We were going to</li>
+          <li>I was going to go</li>
+          <li>We thought it</li>
+          <li>I meant to call</li>
+          <li>She planned</li>
+          <li>They weren't</li>
+          <li>What did you intend</li>
+          <li>What were you planning to</li>
+          <li>Who were you going</li>
+        </ol>
+      </div>
+      <div class="match-col">
+        <h5>Endings</h5>
+        <ol type="a" style="font-size:0.9rem;line-height:2.0;">
+          <li>to do after graduating?</li>
+          <li>to university, but I changed my mind.</li>
+          <li>expecting to wait six hours at the airport.</li>
+          <li>would be a good idea to buy tickets in advance.</li>
+          <li>do this afternoon?</li>
+          <li>do your project with before it got cancelled?</li>
+          <li>you before I left, but I didn't have time.</li>
+          <li>visit my friend, but she's ill.</li>
+          <li>to become a doctor.</li>
+          <li>break your watch. It was an accident!</li>
+        </ol>
+      </div>
+    </div>
+    <div style="margin:10px 0;font-size:0.9rem;color:var(--muted);">Write matches here: <input style="border:none;border-bottom:1px solid var(--border);width:300px;padding:2px 4px;font-size:0.9rem;"></div>
+    <button class="reveal-btn" onclick="show(this)">Show answers</button>
+    <div class="answer">1j · 2h · 3b · 4d · 5g · 6i · 7c · 8a · 9f · 10e</div>
+
+  </div>
+</div>
+
+<!-- ══ SPEAKING ══ -->
+<div class="phase c-spk">
+  <div class="phase-head" onclick="toggle(this)">
+    <div class="ph-stripe"></div><div class="ph-num">S</div>
+    <div class="ph-title">
+      <h2>Speaking — Retelling a Hoax</h2>
+      <div style="display:flex;align-items:center;gap:10px;"><span class="pbadge">speaking</span><span class="arrow">▼</span></div>
+    </div>
+  </div>
+  <div class="phase-body">
+
+    <div class="future-skills">
+      <div class="fs-label">Future Skills · Communication</div>
+      <div class="fs-title">Adding comments when telling a story</div>
+      <p style="font-size:0.9rem;">When we tell a story, we sometimes add our own comments. We often use short phrases with adjectives: <em>'The interesting/funny thing was …'</em> or <em>'This was the strange/amazing part …'</em></p>
+      <div class="speak-q" style="margin-top:10px;background:var(--blue-light);border-left-color:var(--blue);">What other adjectives can be used to create interest in a story?</div>
+    </div>
+
+    <h3><span class="ex-badge">6</span> You are going to retell the story of a hoax. Read your text and answer the questions.</h3>
+
+    <div class="story-grid">
+      <div class="story-card a">
+        <div class="story-head">
+          <span class="letter">A</span>
+          <div class="story-title">The greatest restaurant that never existed</div>
+        </div>
+        <div class="story-body">
+          <p>For a while, The Shed at Dulwich was London's number one restaurant on Tripadvisor. It received outstanding reviews and was flooded with requests for a table. But it was impossible to get in because the restaurant was always fully booked months in advance.</p>
+          <p>However, The Shed was a hoax. The 'restaurant' was actually journalist Oobah Butler's garden shed. So how did it become number one? The Tripadvisor reviews were written by his family and friends. (There was a one-star review, which, he assumed, was written by a rival restaurant.) The restaurant had its own phone and a website with photos of modern cuisine, although Butler had made up the recipes, and the 'food' in the photos consisted of household products like shaving cream and paint. The website noted that the restaurant was 'appointment-only'.</p>
+          <p>The Shed at Dulwich only opened for one night, in which ten guests were blindfolded (so they couldn't see where they were going). They were led to the space outside Butler's shed, where he served them ready-made food. At least one customer enjoyed the experience and said he'd return.</p>
+          <p>Butler clearly wasn't expecting The Shed to become so successful, and in the end, after deceiving the public, he came clean: he wrote an article for <em>Vice</em> magazine, explaining that he'd planned to expose how ratings websites can't be trusted.</p>
+        </div>
+      </div>
+      <div class="story-card b">
+        <div class="story-head">
+          <span class="letter">B</span>
+          <div class="story-title">The multi-millionaire with no money</div>
+        </div>
+        <div class="story-body">
+          <p>For years Anna Sorokin pretended to be from an amazingly rich family worth about $60 million. She lived in expensive New York hotels, where she handed out $100 tips, wore designer clothes, and went to fashionable restaurants. She even persuaded a bank to lend her $100,000.</p>
+          <p>Sorokin succeeded in deceiving bankers, hotel owners, and new 'friends', who also lent her money that she never paid back. In truth, she wasn't rich at all and her adventures ended in a prison sentence.</p>
+          <p>Sorokin was originally from Russia but grew up in Germany. As a teenager, she went to live in Paris to do a fashion degree. But things didn't go as planned – she found it hard to make friends, and she never graduated. Next, she moved to New York and worked for a while at a fashion and culture magazine called <em>Purple</em>. She gave herself a new name – Anna Delvey – and began to live a lie.</p>
+          <p>How did she manage to deceive everyone? Sorokin used fake bank documents. It also appears she was an excellent actress. Certainly, she deceived dozens of New York's rich, who welcomed her into their social circle and believed her story that she was planning to start a $40 million private club. She later said she wasn't sorry for her actions, and claimed that she had intended to pay all the money back.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:18px;"><span class="ex-badge">7A</span> Answer the questions. Tell your story and add your own comments.</h3>
+    <ol style="font-size:0.93rem;line-height:1.9;">
+      <li>What did they pretend?</li>
+      <li>What was their plan?</li>
+      <li>Who did they deceive?</li>
+      <li>Did anything go wrong?</li>
+      <li>Did they decide to come clean and tell the truth in the end?</li>
+    </ol>
+    <textarea class="write-area" rows="5" placeholder="Prepare your story notes here..."></textarea>
+
+    <h3 style="margin-top:18px;"><span class="ex-badge">7B</span> Discuss the questions.</h3>
+    <div class="speak-q">1 Which story did you find more interesting?</div>
+    <div class="speak-q">2 Do the two stories have anything in common or are they completely different?</div>
+    <div class="speak-q">3 Do you know of other stories like these? <em style="color:var(--muted);font-size:0.88rem;">— Yes, I heard a story about … What about you?</em></div>
+
+  </div>
+</div>
+
+
+
+
+
+<div class="phase c-w">
+  <div class="phase-head" onclick="toggle(this)">
+    <div class="ph-stripe"></div><div class="ph-num">W</div>
+    <div class="ph-title"><h2>Warm-up — Documentaries</h2>
+    <div style="display:flex;align-items:center;gap:10px;"><span class="pbadge">speaking</span><span class="arrow">▼</span></div></div>
+  </div>
+  <div class="phase-body">
+    <h3><span class="ex-badge">1</span> Discuss the questions.</h3>
+    <div class="speak-q"><strong>1</strong> What are the differences between documentaries and other types of film?</div>
+    <div class="speak-q"><strong>2</strong> Do you like watching documentaries? If so, which types? If not, which subjects for a documentary would interest you?</div>
+  </div>
+</div>
+
+<div class="phase c-r">
+  <div class="phase-head" onclick="toggle(this)">
+    <div class="ph-stripe"></div><div class="ph-num">R</div>
+    <div class="ph-title"><h2>Reading — 3-minute interview: JC, The Film Fan</h2>
+    <div style="display:flex;align-items:center;gap:10px;"><span class="pbadge">reading</span><span class="arrow">▼</span></div></div>
+  </div>
+  <div class="phase-body">
+    <h3><span class="ex-badge">2A</span> Read the interview. What does she say about documentaries compared to social media?</h3>
+    <div style="margin:14px 0;border-radius:10px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow);">
+      <img src="inter.png" alt="3-minute interview" style="width:100%;display:block;">
+    </div>
+    <textarea class="write-area" placeholder="Write your answer..."></textarea>
+    <button class="reveal-btn" onclick="show(this)">Show answer</button>
+    <div class="answer">Social media = a quick exchange of ideas or information. Documentaries ask us to stay for a while, take time to go deeper into a story and tell it in ways social media can't.</div>
+
+    <h3 style="margin-top:20px;"><span class="ex-badge">2B</span> Do you agree with the blogger's opinions? In what ways do you think they are different?</h3>
+    <div class="speak-q">Do you agree with her? Can social media tell a story as well as a documentary?</div>
+  </div>
+</div>
+
+
+
+<div class="phase c-gr">
+  <div class="phase-head" onclick="toggle(this)">
+    <div class="ph-stripe"></div><div class="ph-num">GR</div>
+    <div class="ph-title"><h2>Grammar — Indirect and Negative Questions</h2>
+    <div style="display:flex;align-items:center;gap:10px;"><span class="pbadge" style="background:var(--teal-light);color:var(--teal);">grammar</span><span class="arrow">▼</span></div></div>
+  </div>
+  <div class="phase-body">
+    <h3><span class="ex-badge">2C</span> Look at the interviewer's questions. Which are…</h3>
+    <div class="box" style="font-size:0.92rem;line-height:2;">
+      • What's your favourite documentary?<br>
+      • Could you tell us what it's about?<br>
+      • Wasn't it an Oscar winner?<br>
+      • Don't you think the popularity of documentaries right now is partly because of the rise of social media?<br>
+      • Do you know where we can find this film?
+    </div>
+    <div class="speak-q">1 a <strong>direct</strong> question with the verb <em>to be</em>?</div>
+    <div class="speak-q">2 <strong>negative</strong> questions (start with a negative verb form, used to check or confirm information)?</div>
+    <div class="speak-q">3 <strong>indirect</strong> questions (use an opening phrase to sound polite)?</div>
+    <button class="reveal-btn" onclick="show(this)">Show answers</button>
+    <div class="answer">
+      1 What's your favourite documentary?<br>
+      2 Wasn't it an Oscar winner? · Don't you think the popularity of documentaries…?<br>
+      3 Could you tell us what it's about? · Do you know where we can find this film?
+    </div>
+
+    <div class="grammar-box" style="margin-top:18px;">
+      <h3>Summary</h3>
+      <table>
+        <tr><th>Type</th><th>Rule</th><th>Example</th></tr>
+        <tr><td><span class="hl">Direct</span></td><td>question word + auxiliary + subject + verb</td><td><em>Where do I have to go?</em></td></tr>
+        <tr><td><span class="hl">Indirect</span></td><td>opening phrase + <strong>affirmative</strong> word order (no do/does/did)</td><td><em>Could you tell me where I have to go?</em></td></tr>
+        <tr><td><span class="hl">Negative</span></td><td>negative form: to be polite / check information / show surprise / persuade</td><td><em>Didn't she win an award? Wouldn't you like a drink?</em></td></tr>
+      </table>
+    </div>
+    <div class="box box-amber" style="font-size:0.9rem;margin-top:10px;">
+      <strong>Careful:</strong> <em>Didn't you see it?</em> = I expected the answer "yes" (I'm surprised you didn't).<br>
+      <em>Did you see it?</em> = a genuine question, I don't know the answer.
+    </div>
+  </div>
+</div>
+
+
+
+
+<div class="phase c-gb">
+  <div class="phase-head" onclick="toggle(this)">
+    <div class="ph-stripe"></div><div class="ph-num">GB</div>
+    <div class="ph-title"><h2>Grammar Bank — Indirect &amp; Negative Questions</h2>
+    <div style="display:flex;align-items:center;gap:10px;"><span class="pbadge" style="background:#e8f5ee;color:#1a5a30;">grammar bank</span><span class="arrow">▼</span></div></div>
+  </div>
+  <div class="phase-body">
+    <h4 class="dark">Reference</h4>
+    <div class="gb-ref">
+      <div class="rule">Direct questions</div>
+      (question word) + auxiliary verb + subject + main verb: <em>Where does he work? Where should we put these bags?</em>
+      <div class="rule">Indirect questions (more polite)</div>
+      After the opening phrase (<em>Could you tell me…? Can I ask you…? Do you know…?</em>) we use the <strong>affirmative form</strong>.<br>
+      Direct: <em>Where do I have to go?</em><br>
+      Indirect: <em>Could you tell me where I have to go?</em> <span class="neg">NOT: …where do I have to go?</span>
+      <div class="rule">Negative questions</div>
+      Used to sound polite: <em>Wouldn't you like a drink? Don't you want to take your coat off?</em><br>
+      To check/confirm information: <em>Didn't she win an award?</em> (I think she did.)<br>
+      To show surprise: <em>Isn't it time to go?</em><br>
+      To persuade: <em>Don't you think that we should take a taxi? Wouldn't you say that this film is more interesting?</em><br>
+      Short answers help: <em>A: Wouldn't you like a drink? B: Thank you, that would be lovely.</em>
+    </div>
+
+    <h3><span class="ex-badge">GB 1</span> Choose the correct options to complete the questions.</h3>
+    <ol style="font-size:0.93rem;line-height:2.3;">
+      <li>Do you know who <select><option>—</option><option>a is the film-maker</option><option>b the film-maker is</option><option>c was the film-maker</option></select>?</li>
+      <li><select><option>—</option><option>a Didn't he make</option><option>b Didn't he made</option><option>c Did he make</option></select> a documentary recently about the Arctic?</li>
+      <li><select><option>—</option><option>a You don't think</option><option>b You would think</option><option>c Don't you think</option></select> that we should do something about the problem?</li>
+      <li>Can you tell me where <select><option>—</option><option>a can I find</option><option>b I can find</option><option>c find</option></select> a taxi rank?</li>
+      <li>Do you know how expensive <select><option>—</option><option>a is it</option><option>b is this</option><option>c this is</option></select>?</li>
+      <li><select><option>—</option><option>a We didn't</option><option>b Didn't we</option><option>c We did</option></select> watch it on Netflix recently?</li>
+    </ol>
+    <button class="reveal-btn" onclick="show(this)">Show answers</button>
+    <div class="answer">1b · 2c · 3c · 4b · 5c · 6b</div>
+
+    <h3 style="margin-top:20px;"><span class="ex-badge">GB 2</span> Rewrite the direct questions as indirect questions.</h3>
+    <ol style="font-size:0.93rem;line-height:2.5;">
+      <li>What time does it start? Can you tell me <input class="gap gap-lg">?</li>
+      <li>Do you think it will make a difference? Don't <input class="gap gap-lg">?</li>
+      <li>Would you say that this is his best film? Wouldn't <input class="gap gap-lg">?</li>
+      <li>Have you ever seen one of these before? Can I ask if <input class="gap gap-lg">?</li>
+      <li>What's the problem? Do you know <input class="gap gap-lg">?</li>
+      <li>What do you think of the idea? Could you tell me <input class="gap gap-lg">?</li>
+    </ol>
+    <button class="reveal-btn" onclick="show(this)">Show answers</button>
+    <div class="answer">
+      1 what time it starts · 2 you think it will make a difference · 3 you say that this is his best film ·
+      4 you have ever seen one of these before · 5 what the problem is · 6 what you think of the idea
+    </div>
+
+    <h3 style="margin-top:20px;"><span class="ex-badge">GB 3</span> Choose the correct alternatives to complete the interview.</h3>
+    <div class="box" style="font-size:0.92rem;line-height:2.3;">
+      <strong>A:</strong> Could you tell us what <select><option>—</option><option>you thought</option><option>do you think</option></select> of the documentary <em>I am Belmaya</em>?<br>
+      <strong>B:</strong> Yes, of course. I thought it was brilliant, really powerful. It's a wonderful documentary about a young Nepali woman who dreams of being a film-maker.<br>
+      <strong>A:</strong> <select><option>—</option><option>It didn't</option><option>Didn't it</option></select> just win an award?<br>
+      <strong>B:</strong> That's right. It won several media awards.<br>
+      <strong>A:</strong> <select><option>—</option><option>Can I ask you</option><option>Can I tell you</option></select> what the story is about?<br>
+      <strong>B:</strong> It's the extraordinary story of a young Nepali woman, Belmaya, who wants to become a film-maker. However, living in poverty, she has a lot of struggles to overcome in order to achieve her dreams.<br>
+      <strong>A:</strong> Do you know how <select><option>—</option><option>she fell in love</option><option>did she fall in love</option></select> with film-making?<br>
+      <strong>B:</strong> Yes, she took a photography workshop when she was a young girl.<br>
+      <strong>A:</strong> <select><option>—</option><option>Wasn't</option><option>Didn't</option></select> she an orphan?<br>
+      <strong>B:</strong> Yes, she lost her parents and didn't get a very good education. Her camera was taken away from her and she lived in difficult circumstances.<br>
+      <strong>A:</strong> Later, <select><option>—</option><option>didn't</option><option>wasn't</option></select> she have a husband who also discouraged her from being a film-maker?<br>
+      <strong>B:</strong> That's right. But she was very determined and eventually succeeded. Now her film is winning awards.<br>
+      <strong>A:</strong> <select><option>—</option><option>Do you would</option><option>Wouldn't you</option></select> agree that we are seeing more and more documentaries like this being made by women?<br>
+      <strong>B:</strong> Absolutely. Films like <em>He named me Malala</em>, <em>I am Greta</em> and now <em>I am Belmaya</em> all show us how powerful young women in all parts of the world are taking control of their futures. It's inspirational.
+    </div>
+    <button class="reveal-btn" onclick="show(this)">Show answers</button>
+    <div class="answer">1 you thought · 2 Didn't it · 3 Can I ask you · 4 she fell in love · 5 Wasn't · 6 didn't · 7 Wouldn't you</div>
+  </div>
+</div>
+
+
+
+<div class="phase c-r">
+  <div class="phase-head" onclick="toggle(this)">
+    <div class="ph-stripe"></div><div class="ph-num">L</div>
+    <div class="ph-title"><h2>Listening — Favourite Documentaries</h2>
+    <div style="display:flex;align-items:center;gap:10px;"><span class="pbadge">listening</span><span class="arrow">▼</span></div></div>
+  </div>
+  <div class="phase-body">
+    <h3><span class="ex-badge">4A</span> You are going to listen to people discussing their favourite documentaries. What do you think they will be about? Listen and check.</h3>
+    <span class="media-label">🔊 4.03</span>
+    <audio controls style="width:100%;border-radius:8px;margin-bottom:12px;"><source src="4_03.mp3" type="audio/mpeg"></audio>
+    
+      <div style="border-radius:10px;overflow:hidden;border:1px solid var(--border);"><img src="octo.png" alt="My Octopus Teacher" style="width:100%;display:block;"></div>
+    
+    
+
+    <h3 style="margin-top:18px;"><span class="ex-badge">4B</span> Answer the questions. Then listen again and check.</h3>
+    <h4 class="blue">My Octopus Teacher</h4>
+    <ol style="font-size:0.93rem;line-height:1.9;">
+      <li>Why did Craig Foster decide to spend time freediving?</li>
+      <li>What did he learn from filming the octopus?</li>
+      <li>What does the documentary teach us about the oceans?</li>
+      <li>Did Dave enjoy <em>My Octopus Teacher</em>? Why/Why not?</li>
+    </ol>
+    <h4 class="purple">The Salt of the Earth</h4>
+    <ol start="5" style="font-size:0.93rem;line-height:1.9;">
+      <li>Whose life does the documentary focus on?</li>
+      <li>Why does the documentary show people living in terrible conditions?</li>
+      <li>What does the documentary try to teach us about humanity?</li>
+      <li>Did Amy enjoy <em>The Salt of the Earth</em>? Why/Why not?</li>
+    </ol>
+    <textarea class="write-area" rows="5" placeholder="Notes..."></textarea>
+
+    <h3 style="margin-top:18px;"><span class="ex-badge">4C</span> Discuss.</h3>
+    <div class="speak-q">1 What do you think are the biggest threats to the natural world?</div>
+    <div class="speak-q">2 Do you think documentaries are an effective way to learn about issues like this? Why/Why not?</div>
+  </div>
+</div>
+
+
+
+<div class="phase c-v">
+  <div class="phase-head" onclick="toggle(this)">
+    <div class="ph-stripe"></div><div class="ph-num">V</div>
+    <div class="ph-title"><h2>Vocabulary — Adjectives to Describe Films</h2>
+    <div style="display:flex;align-items:center;gap:10px;"><span class="pbadge" style="background:var(--purple-light);color:var(--purple);">vocabulary</span><span class="arrow">▼</span></div></div>
+  </div>
+  <div class="phase-body">
+    <h3><span class="ex-badge">5A</span> Match the adjectives in bold with the best option (a or b).</h3>
+    <ol style="font-size:0.93rem;line-height:2.2;">
+      <li>It's the <strong>extraordinary</strong> story of a diver who makes friends with a wild octopus.<br>
+        <select><option>—</option><option>a very unusual</option><option>b very difficult</option></select></li>
+      <li>The underwater filming is very <strong>dramatic</strong>. I'd never seen anything so beautiful on screen.<br>
+        <select><option>—</option><option>a surprising</option><option>b exciting</option></select></li>
+      <li>It's a very <strong>intelligent</strong> film in that it makes you realise just how important our oceans are.<br>
+        <select><option>—</option><option>a makes you think</option><option>b difficult to understand</option></select></li>
+      <li>The whole film is really <strong>enjoyable</strong>. My family loved it.<br>
+        <select><option>—</option><option>a easy</option><option>b fun</option></select></li>
+      <li>I found it a bit <strong>disappointing</strong>.<br>
+        <select><option>—</option><option>a similar to what you expected</option><option>b worse than what you expected</option></select></li>
+      <li>It was really <strong>slow</strong>. A lot of the film just shows footage of the octopus.<br>
+        <select><option>—</option><option>a without interest or excitement</option><option>b long</option></select></li>
+      <li>It's a really <strong>powerful</strong> documentary about the life and work of photographer Sebastião Salgado.<br>
+        <select><option>—</option><option>a it made a strong impression</option><option>b it has a lot of information</option></select></li>
+      <li>He tells the story of the <strong>shocking</strong> conditions that many people around the world often have to live in.<br>
+        <select><option>—</option><option>a different</option><option>b surprising in a bad way</option></select></li>
+    </ol>
+    <button class="reveal-btn" onclick="show(this)">Show answers</button>
+    <div class="answer">1a · 2b · 3a · 4b · 5b · 6a · 7a · 8b</div>
+
+    <h3 style="margin-top:20px;"><span class="ex-badge">5B</span> Choose the best words to complete the sentences.</h3>
+    <ol style="font-size:0.93rem;line-height:2.2;">
+      <li>There was so much action at the end of the film – it was very <select><option>—</option><option>intelligent</option><option>dramatic</option><option>slow</option></select>.</li>
+      <li>If you watch this documentary, it'll change how you think about food forever. It has a very <select><option>—</option><option>powerful</option><option>disappointing</option><option>enjoyable</option></select> message about vegetarianism.</li>
+      <li>The idea is amazing, but I didn't like how it was filmed. It was a bit <select><option>—</option><option>slow</option><option>enjoyable</option><option>intelligent</option></select>.</li>
+      <li>It's a very <select><option>—</option><option>extraordinary</option><option>intelligent</option><option>shocking</option></select> documentary. The ideas are really clever.</li>
+    </ol>
+    <button class="reveal-btn" onclick="show(this)">Show answers</button>
+    <div class="answer">1 dramatic · 2 powerful · 3 slow · 4 intelligent</div>
+
+    <h3 style="margin-top:20px;"><span class="ex-badge">5C</span> Tell me about a film, documentary or TV programme you have watched recently using the adjectives from 5A.</h3>
+    <div class="speak-q">💬 <em>I watched … recently. I found it a bit … because … / It was really … because …</em></div>
+  </div>
+</div>
+
+
+
+<div class="phase c-v">
+  <div class="phase-head" onclick="toggle(this)">
+    <div class="ph-stripe"></div><div class="ph-num">VB</div>
+    <div class="ph-title"><h2>Vocabulary Bank — Films and Film-making</h2>
+    <div style="display:flex;align-items:center;gap:10px;"><span class="pbadge" style="background:var(--purple-light);color:var(--purple);">vocab bank</span><span class="arrow">▼</span></div></div>
+  </div>
+  <div class="phase-body">
+    <h3><span class="ex-badge">VB1</span> Read the article. Match the words in bold with the meanings.</h3>
+    <div style="margin:12px 0;border-radius:10px;overflow:hidden;border:1px solid var(--border);">
+      <img src="film.png" alt="The film-making process step-by-step" style="width:100%;display:block;">
+    </div>
+    <ol style="font-size:0.93rem;line-height:2.4;">
+      <li><input class="gap gap-sm"> or <input class="gap gap-sm">: to use a camera to record a story or event so it can be shown on a screen</li>
+      <li><input class="gap"> : finding the money to make a film and arranging how it will be done</li>
+      <li><input class="gap"> : someone who makes films</li>
+      <li><input class="gap"> : recorded film of an event</li>
+      <li><input class="gap"> : the words that people will say in a film</li>
+      <li><input class="gap"> : appear as a main character in a film</li>
+      <li><input class="gap"> : telling the actors/people in a film what they should do</li>
+      <li><input class="gap"> : the place where a film is shot</li>
+      <li><input class="gap"> : the music and sounds that go with a film</li>
+      <li><input class="gap"> : all the people who are involved in the business of making and selling films</li>
+    </ol>
+    <button class="reveal-btn" onclick="show(this)">Show answers</button>
+    <div class="answer">1 shoot / film · 2 produce (producing) · 3 film-maker · 4 footage · 5 script · 6 star · 7 direct (directing) · 8 location · 9 soundtrack · 10 film industry</div>
+
+    <h3 style="margin-top:20px;"><span class="ex-badge">VB2</span> Discuss.</h3>
+    <div class="speak-q">1 Have you ever made your own film? Tell me about it using the words from Ex 1.</div>
+    <div class="speak-q">2 What do you think makes a good film?</div>
+  </div>
+</div>
+
+
+<div class="phase c-spk">
+  <div class="phase-head" onclick="toggle(this)">
+    <div class="ph-stripe"></div><div class="ph-num">S</div>
+    <div class="ph-title"><h2>Speaking — Pitch Your Documentary</h2>
+    <div style="display:flex;align-items:center;gap:10px;"><span class="pbadge">speaking</span><span class="arrow">▼</span></div></div>
+  </div>
+  <div class="phase-body">
+    <h3><span class="ex-badge">6A</span> Imagine you have an idea for a documentary and you need to pitch it to get funding. Plan your presentation. Think about:</h3>
+    <ul style="font-size:0.93rem;line-height:1.9;">
+      <li>What is the documentary about (a person, a place, an issue…)?</li>
+      <li>What is the title?</li>
+      <li>Where will it be filmed?</li>
+      <li>Who will you interview and who else will be involved?</li>
+      <li>What will you try to teach people about the topic? How?</li>
+      <li>How will you describe it? (Can you compare it to other films?)</li>
+    </ul>
+    <textarea class="write-area" rows="6" placeholder="Plan your pitch here..."></textarea>
+
+    <h3 style="margin-top:18px;"><span class="ex-badge">6B</span> Agree on an idea and plan the details. Useful language:</h3>
+    <div class="box box-teal" style="font-size:0.93rem;line-height:2;">
+      <em>Wouldn't it be good to film a documentary about … ?</em><br>
+      <em>Isn't there a … that's more … ?</em><br>
+      <em>Don't you think it might be better to … ?</em>
+    </div>
+
+    <h3 style="margin-top:18px;"><span class="ex-badge">6C</span> Present your idea. During other presentations, think of questions and ask at the end.</h3>
+    <div class="box box-teal" style="font-size:0.93rem;line-height:2;">
+      <em>Why do you think the subject is important?</em><br>
+      <em>Don't you think this has been done before?</em><br>
+      <em>Isn't there a way you could … ?</em>
+    </div>
+
+    <h3 style="margin-top:18px;"><span class="ex-badge">6D</span> Which documentary would you fund? Why?</h3>
+  </div>
+</div>
+
+
+
+
+<div class="phase c-w">
+  <div class="phase-head" onclick="toggle(this)">
+    <div class="ph-stripe"></div><div class="ph-num">WR</div>
+    <div class="ph-title"><h2>Writing — A Review</h2>
+    <div style="display:flex;align-items:center;gap:10px;"><span class="pbadge">writing</span><span class="arrow">▼</span></div></div>
+  </div>
+  <div class="phase-body">
+    <h3><span class="ex-badge">7A</span> Read the film review. What four things does the writer like about the film?</h3>
+    <div style="margin:12px 0;border-radius:10px;overflow:hidden;border:1px solid var(--border);">
+      <img src="rev.png" alt="Parasite review" style="width:100%;display:block;">
+    </div>
+    <button class="reveal-btn" onclick="show(this)">Show answer</button>
+    <div class="answer">1 the plot (very original, funny) · 2 the acting (brilliant, esp. Song Kang-ho) · 3 the set (wonderful, the hi-tech house) · 4 the ideas about modern society / it's a lot of fun (enjoyable)</div>
+
+    <h3 style="margin-top:18px;"><span class="ex-badge">7B</span> Which of these are included in the review of <em>Parasite</em>?</h3>
+    <ol style="font-size:0.93rem;line-height:1.9;">
+      <li>an introduction with background information (setting, actors, director, true story behind the film)</li>
+      <li>a summary of the story</li>
+      <li>the writer's opinions of the film (plot, acting, set, dialogue, themes, music)</li>
+      <li>opinions from other people saying what is good/bad</li>
+      <li>a conclusion saying if the film is worth watching</li>
+    </ol>
+    <button class="reveal-btn" onclick="show(this)">Show answer</button>
+    <div class="answer">1, 2, 3 and 5. Number 4 is <strong>not</strong> included.</div>
+
+    <h3 style="margin-top:20px;"><span class="ex-badge">8A</span> Read the sentences and underline the adverbs.</h3>
+    <div class="box" style="font-size:0.93rem;line-height:2;">
+      1 We first see the Kims as they desperately try to get an internet connection.<br>
+      2 We watch the Kims cleverly deceive the Parks.
+    </div>
+    <button class="reveal-btn" onclick="show(this)">Show answer</button>
+    <div class="answer">1 <strong>desperately</strong> · 2 <strong>cleverly</strong></div>
+
+    <h3 style="margin-top:18px;"><span class="ex-badge">8B</span> Answer the questions.</h3>
+    <div class="speak-q">1 Why do we use adverbs? (a) to describe how someone does something (b) to describe a person</div>
+    <div class="speak-q">2 What two letters do many adverbs end in?</div>
+    <div class="speak-q">3 What actions could you describe using these adverbs: <em>dramatically, intelligently, powerfully, slowly, wonderfully</em>?</div>
+    <button class="reveal-btn" onclick="show(this)">Show answers</button>
+    <div class="answer">1 a · 2 -ly</div>
+
+    <h3 style="margin-top:18px;"><span class="ex-badge">8C</span> Complete the sentences with the adverbs. Sometimes more than one is possible.</h3>
+    <div class="box box-purple" style="font-size:0.92rem;">dramatically · intelligently · powerfully · slowly · wonderfully</div>
+    <ol style="font-size:0.95rem;line-height:2.5;">
+      <li>The documentary has been very <input class="gap"> thought out.</li>
+      <li>As we watch, we <input class="gap"> realise the answer to the problem.</li>
+      <li>The film starts very <input class="gap"> with a man jumping out of an aeroplane.</li>
+      <li>The footage of the mountains is <input class="gap"> shot. It's spectacular.</li>
+    </ol>
+    <button class="reveal-btn" onclick="show(this)">Show answers</button>
+    <div class="answer">1 intelligently · 2 slowly · 3 dramatically · 4 wonderfully / powerfully (also possible)</div>
+
+    <h3 style="margin-top:20px;"><span class="ex-badge">9</span> Write a review of a film, documentary or TV programme. Use the list in 7B to help.</h3>
+    <div class="box box-teal" style="font-size:0.9rem;">Include: intro + background · summary · <strong>your</strong> opinion (use 3+ adjectives from 5A and 2+ adverbs from 8C) · conclusion: is it worth watching?</div>
+    <textarea class="write-area" rows="10" placeholder="Title ★★★★☆&#10;..."></textarea>
+  </div>
+</div>
+
+
+
+
+
+</div><!-- .wrap -->
+<footer>Unit 4A — Hoax! · Sofia · Speakout B1+</footer>
+
+<script>
+function toggle(h){ h.parentElement.classList.toggle('collapsed'); }
+function show(btn){
+  const a = btn.nextElementSibling;
+  a.classList.toggle('show');
+  btn.textContent = a.classList.contains('show') ? 'Hide answers' : 'Show answers';
+}
+</script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+  const app = initializeApp({
+    databaseURL: "https://english-951-default-rtdb.europe-west1.firebasedatabase.app"
+  });
+  const db = getDatabase(app);
+
+  // ID уроку — міняй для кожного файлу
+  const LESSON_ID = "sofia_lesson23";
+
+  // Зберігаємо при введенні
+ // Спочатку розкриваємо всі секції, потім ініціалізуємо поля
+document.querySelectorAll('.phase').forEach(p => p.classList.remove('collapsed'));
+
+document.querySelectorAll('input, textarea').forEach((el, i) => {
+    const key = `field_${i}`;
+
+    // Завантажуємо збережене
+    onValue(ref(db, `${LESSON_ID}/${key}`), snap => {
+  if (snap.exists()) {
+    const val = snap.val();
+    if (document.activeElement !== el) el.value = val;
+  }
+});
+    // Зберігаємо при зміні
+    el.addEventListener('input', () => {
+      set(ref(db, `${LESSON_ID}/${key}`), el.value);
+    });
+  });
+</script>
+</body>
+</html>

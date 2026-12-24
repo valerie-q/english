@@ -1,1 +1,1592 @@
-nothing here yet
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speakout A1 — Lead-in &amp; 1A Hello</title>
+<style>
+:root{
+  --dark:#345C32;
+  --dark2:#26452a;
+  --olive:#9CAC54;
+  --olive-l:#f0f3e0;
+  --mint:#A7F0DD;
+  --mint-d:#2f9c82;
+  --mint-l:#eafbf6;
+  --green:#97CD97;
+  --green-l:#e9f5e9;
+  --text:#1e2a1e;
+  --muted:#5f6d5e;
+  --bg:#f4f7f0;
+  --card:#ffffff;
+  --border:#d7e1d1;
+  --ok:#2f8a4a;
+  --bad:#c4473a;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+  line-height:1.6;
+  padding-bottom:60px;
+}
+
+/* HEADER */
+header{background:var(--dark);border-bottom:5px solid var(--olive);}
+.header-inner{
+  max-width:1280px;margin:0 auto;padding:26px 40px;
+  display:flex;align-items:center;gap:24px;flex-wrap:wrap;
+}
+.header-unit{
+  background:var(--olive);color:var(--dark2);
+  font-weight:800;font-size:2rem;padding:8px 18px;border-radius:6px;line-height:1;
+}
+.header-text h1{color:#fff;font-size:1.75rem;font-weight:700;margin-bottom:6px;}
+.header-tags{display:flex;gap:8px;flex-wrap:wrap;}
+.header-tag{
+  font-size:.7rem;font-weight:700;padding:3px 10px;border-radius:3px;
+  text-transform:uppercase;letter-spacing:.5px;
+  background:rgba(167,240,221,.15);color:var(--mint);border:1px solid rgba(167,240,221,.4);
+}
+
+.wrap{max-width:1280px;margin:0 auto;padding:30px 40px;}
+
+/* LESSON DIVIDER */
+.lesson-divider{
+  display:flex;align-items:center;gap:16px;margin:34px 0 20px;
+}
+.lesson-divider span{
+  background:var(--dark);color:#fff;font-weight:800;letter-spacing:1px;
+  padding:8px 18px;border-radius:30px;font-size:.95rem;text-transform:uppercase;white-space:nowrap;
+}
+.lesson-divider::after{content:"";flex:1;height:3px;background:var(--olive);border-radius:2px;}
+
+/* PHASES */
+.phase{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  margin-bottom:20px;overflow:hidden;box-shadow:0 1px 3px rgba(52,92,50,.06);
+}
+.phase-head{display:flex;align-items:stretch;cursor:pointer;user-select:none;}
+.ph-stripe{width:6px;background:var(--c);flex-shrink:0;}
+.ph-num{
+  width:46px;height:46px;margin:14px 0 14px 18px;flex-shrink:0;border-radius:50%;
+  background:var(--c);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;
+  font-size:.95rem;
+}
+.ph-title{flex:1;display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 16px;gap:12px;}
+.ph-title h2{font-size:1.15rem;color:var(--dark2);}
+.pbadge{
+  font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  padding:3px 10px;border-radius:20px;background:var(--cl);color:var(--cd);white-space:nowrap;
+}
+.arrow{color:var(--muted);transition:transform .2s;font-size:.8rem;}
+.phase.collapsed .arrow{transform:rotate(-90deg);}
+.phase.collapsed .phase-body{display:none;}
+.phase-body{padding:22px 28px 26px;border-top:1px solid var(--border);}
+
+.c-warm{--c:#6b9a3e;--cl:#edf4e3;--cd:#4a6f25;}
+.c-vocab{--c:#9CAC54;--cl:#f0f3e0;--cd:#5d6a22;}
+.c-grammar{--c:#345C32;--cl:#e3ece2;--cd:#345C32;}
+.c-listen{--c:#2f9c82;--cl:#eafbf6;--cd:#1f7a66;}
+.c-speak{--c:#5fa35f;--cl:#e9f5e9;--cd:#3e7a3e;}
+.c-write{--c:#7a8f3a;--cl:#f0f3e0;--cd:#56661f;}
+.c-extra{--c:#b08a2e;--cl:#f8f1df;--cd:#7a5d14;}
+.c-hw{--c:#26452a;--cl:#e3ece2;--cd:#26452a;}
+
+/* EXERCISES */
+.ex{margin-bottom:28px;}
+.ex:last-child{margin-bottom:0;}
+.ex-title{font-weight:700;font-size:1rem;margin-bottom:10px;color:var(--dark2);display:flex;gap:10px;align-items:baseline;}
+.ex-title .n{
+  background:var(--dark);color:#fff;border-radius:5px;padding:1px 8px;font-size:.85rem;flex-shrink:0;
+}
+.ex-title .n.extra{background:#b08a2e;}
+.sub{font-size:.85rem;color:var(--muted);margin:-4px 0 10px;}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:30px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+@media(max-width:900px){.grid-2,.grid-3{grid-template-columns:1fr;}.wrap,.header-inner{padding-left:18px;padding-right:18px;}}
+
+.wordbox{
+  display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;margin-bottom:14px;
+  border:1.5px solid var(--olive);border-radius:8px;background:var(--olive-l);
+}
+.wordbox span{background:#fff;border:1px solid var(--border);border-radius:5px;padding:2px 10px;font-weight:600;}
+.wordbox s{color:var(--muted);}
+
+.list{list-style:none;}
+.list li{padding:7px 0;border-bottom:1px dashed var(--border);display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.list li:last-child{border-bottom:none;}
+.list .num{font-weight:800;color:var(--dark);min-width:26px;}
+
+input.fi{
+  border:none;border-bottom:2px solid var(--green);background:var(--mint-l);
+  padding:3px 8px;min-width:120px;font:inherit;border-radius:4px 4px 0 0;color:var(--text);
+}
+input.fi:focus{outline:none;border-bottom-color:var(--dark);}
+input.fi.sm{min-width:0;width:54px;text-align:center;}
+input.fi.wide{min-width:280px;flex:1;}
+input.fi.ok{border-bottom-color:var(--ok);background:#e2f4e5;}
+input.fi.bad{border-bottom-color:var(--bad);background:#fbe5e2;}
+textarea.wa{
+  width:100%;min-height:110px;border:1.5px solid var(--border);border-radius:8px;padding:12px;
+  font:inherit;background:var(--mint-l);resize:vertical;
+}
+textarea.wa:focus{outline:none;border-color:var(--dark);}
+
+/* DIALOGUE */
+.dlg{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;}
+.dlg .sp{font-weight:700;color:var(--dark);}
+.dlg .gap-line{height:8px;grid-column:1/3;}
+
+/* IMAGES */
+.img-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:14px;}
+.img-grid.big{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));}
+figure.ph{
+  position:relative;margin:0;border-radius:10px;overflow:hidden;aspect-ratio:4/3;
+  background:repeating-linear-gradient(45deg,#eef3ea,#eef3ea 10px,#e4ecdf 10px,#e4ecdf 20px);
+  border:1.5px dashed var(--green);
+}
+figure.ph img{width:100%;height:100%;object-fit:cover;display:block;}
+figure.ph img[src=""]{opacity:0;}
+figure.ph .lbl{
+  position:absolute;top:8px;left:8px;background:#fff;color:var(--dark);font-weight:800;
+  min-width:30px;height:30px;padding:0 8px;border-radius:15px;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 1px 3px rgba(0,0,0,.2);font-size:.9rem;
+}
+figure.ph figcaption{
+  position:absolute;bottom:0;left:0;right:0;background:rgba(255,255,255,.92);padding:6px 10px;
+  display:flex;gap:6px;align-items:center;
+}
+figure.ph figcaption input.fi{min-width:0;width:100%;}
+
+/* BUTTONS + REVEALS */
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
+.btn{font:inherit;font-weight:700;font-size:.85rem;border:none;border-radius:6px;padding:7px 16px;cursor:pointer;transition:filter .15s;}
+.btn:hover{filter:brightness(1.08);}
+.btn-check{background:var(--dark);color:#fff;}
+.btn-ans{background:var(--olive);color:var(--dark2);}
+.btn-hint{background:var(--mint);color:var(--dark2);}
+.btn-ua{background:var(--green);color:var(--dark2);}
+.reveal{display:none;margin-top:10px;padding:12px 16px;border-radius:8px;border-left:4px solid;}
+.reveal.show{display:block;}
+.reveal.ans{background:var(--olive-l);border-color:var(--olive);}
+.reveal.hint{background:var(--mint-l);border-color:var(--mint-d);}
+.reveal.ua{background:var(--green-l);border-color:var(--dark);}
+.reveal.ua p{margin-bottom:8px;}
+.reveal.ua p:last-child{margin-bottom:0;}
+
+/* CHOICE QUIZ */
+.cq{padding:10px 0;border-bottom:1px dashed var(--border);}
+.cq:last-child{border-bottom:none;}
+.cq .q{font-weight:600;margin-bottom:6px;}
+.opts{display:flex;gap:8px;flex-wrap:wrap;}
+.opt{
+  font:inherit;font-size:.92rem;background:#fff;border:1.5px solid var(--border);border-radius:20px;
+  padding:4px 14px;cursor:pointer;
+}
+.opt:hover{border-color:var(--dark);}
+.opt.ok{background:#e2f4e5;border-color:var(--ok);color:var(--ok);font-weight:700;}
+.opt.bad{background:#fbe5e2;border-color:var(--bad);color:var(--bad);}
+
+/* BOXES */
+.box{border-radius:10px;padding:14px 18px;margin-bottom:14px;}
+.box-mint{background:var(--mint-l);border:1px solid var(--mint);}
+.box-olive{background:var(--olive-l);border:1px solid var(--olive);}
+.box-green{background:var(--green-l);border:1px solid var(--green);}
+.model{color:var(--mint-d);font-weight:600;}
+
+.speak-q{
+  background:var(--green-l);border-left:4px solid var(--green);border-radius:6px;
+  padding:9px 14px;margin-bottom:8px;font-weight:500;
+}
+
+/* GRAMMAR */
+.gtable{width:100%;border-collapse:collapse;margin-bottom:14px;font-size:.95rem;}
+.gtable th{background:var(--dark);color:#fff;text-align:left;padding:7px 12px;font-weight:600;}
+.gtable td{padding:7px 12px;border-bottom:1px solid var(--border);vertical-align:top;}
+.gtable tr:nth-child(even) td{background:#f7faf4;}
+.gtable .hl{color:var(--dark);font-weight:700;}
+.g-head{font-weight:800;color:var(--dark);margin:14px 0 6px;font-size:1rem;}
+.rule{background:var(--mint-l);border-left:4px solid var(--mint-d);padding:8px 14px;border-radius:6px;margin-bottom:10px;}
+.rule s{color:var(--bad);}
+.ex-blue{color:var(--mint-d);font-weight:600;}
+
+/* MEDIA */
+.audio-row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;margin:6px 0 12px;}
+.yt-audio{
+  width:100%;max-width:460px;border-radius:8px;border:1.5px dashed var(--mint-d);background:var(--mint-l);
+  padding:10px 14px;font-weight:700;color:var(--mint-d);font-size:.9rem;
+}
+.yt-audio.ready{padding:0;border:none;background:none;}
+.yt-audio iframe{width:100%;aspect-ratio:16/9;border:none;border-radius:8px;display:block;}
+.video-box video{width:100%;max-width:760px;border-radius:10px;background:#1e2a1e;display:block;}
+.wordwall{margin-top:16px;border:1.5px solid var(--olive);border-radius:10px;padding:12px;background:var(--olive-l);}
+.wordwall .ww-lbl{font-weight:800;color:var(--dark);font-size:.85rem;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px;}
+.wordwall iframe{width:100%;max-width:760px;aspect-ratio:16/10;border:none;border-radius:8px;display:block;}
+
+/* TABLES */
+.ctable{width:100%;border-collapse:collapse;font-size:.95rem;}
+.ctable th{background:var(--dark);color:#fff;text-align:left;padding:6px 10px;}
+.ctable td{padding:5px 10px;border-bottom:1px solid var(--border);}
+.ctable .grp td{background:var(--olive-l);font-weight:800;color:var(--dark);font-style:italic;}
+
+/* CHAT */
+.chat{max-width:560px;}
+.msg{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border);}
+.avatar{
+  width:40px;height:40px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  font-weight:800;color:#fff;
+}
+.av-a{background:var(--dark);}
+.av-b{background:var(--mint-d);}
+.msg .who{font-size:.75rem;color:var(--muted);}
+.msg .txt{font-size:1rem;}
+
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:30px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-unit">1A</div>
+    <div class="header-text">
+      <h1>Lead-in &amp; Hello</h1>
+      <div class="header-tags">
+        <span class="header-tag">Grammar · present simple be: I, you</span>
+        <span class="header-tag">Vocabulary · numbers, days, greetings, countries</span>
+        <span class="header-tag">Writing · a chat message</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ════════════════════════ LESSON 1 ════════════════════════ -->
+<div class="lesson-divider"><span>Lesson 1 · Lead-in</span></div>
+
+<!-- ═══ 1. WARM-UP ═══ -->
+<div class="phase c-warm">
+  <div class="phase-head" onclick="toggle(this)">
+    <div class="ph-stripe"></div><div class="ph-num">1</div>
+    <div class="ph-title"><h2>Warm-up · Hello!</h2><div style="display:flex;align-items:center;gap:10px;"><span class="pbadge">speaking</span><span class="arrow">▼</span></div></div>
+  </div>
+  <div class="phase-body">
+    <div class="ex">
+      <div class="ex-title"><span class="n">1</span>Answer the questions.</div>
+      <div class="speak-q">Hello! What's your name?</div>
+      <div class="speak-q">Where are you from?</div>
+      <div class="speak-q">How old are you?</div>
+      <div class="speak-q">Are you a student?</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 2. INTERNATIONAL ENGLISH ═══ -->
+<div class="phase c-vocab">
+  <div class="phase-head" onclick="toggle(this)">
+    <div class="ph-stripe"></div><div class="ph-num">2</div>
+    <div class="ph-title"><h2>Vocabulary · International English</h2><div style="display:flex;align-items:center;gap:10px;"><span class="pbadge">vocabulary</span><span class="arrow">▼</span></div></div>
+  </div>
+  <div class="phase-body">
+
+    <div class="ex">
+      <div class="ex-title"><span class="n">1A</span>Match the photos (A–F) with the words in the box.</div>
+      <div class="wordbox"><span>a bus</span><span>a coffee</span><span>a park</span><span>a photo</span><span>a pizza</span><span>a restaurant</span></div>
+      <!-- IMAGES: Lead-in p.6, photos A–F -->
+      <div class="img-grid">
+        <figure class="ph"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaoRSRMwN_Fz0SXJ138pr2-vqOAX7jiOh5Th6P-2tjKYCWmKsnMrMK8Ggl&s=10" alt="A"><span class="lbl">A</span><figcaption><input class="fi" data-a="a restaurant|restaurant"></figcaption></figure>
+        <figure class="ph"><img src="https://m.media-amazon.com/images/I/71EOOdFYFKL.jpg" alt="B"><span class="lbl">B</span><figcaption><input class="fi" data-a="a photo|photo"></figcaption></figure>
+        <figure class="ph"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRyT9X_b46GeA9MA1bXDu1bPKtG3vnSZXAGCGN3XJwsQA&s=10" alt="C"><span class="lbl">C</span><figcaption><input class="fi" data-a="a pizza|pizza"></figcaption></figure>
+        <figure class="ph"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Halleyparknovember_b_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="D"><span class="lbl">D</span><figcaption><input class="fi" data-a="a park|park"></figcaption></figure>
+        <figure class="ph"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Latte_and_dark_coffee.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="E"><span class="lbl">E</span><figcaption><input class="fi" data-a="a coffee|coffee"></figcaption></figure>
+        <figure class="ph"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwxNKjytBf-_amVZZDccX7_izoJhQtyXMIWjT1o8hteUFjHxhDLUlMRZqB&s=10" alt="F"><span class="lbl">F</span><figcaption><input class="fi" data-a="a bus|bus"></figcaption></figure>
+      </div>
+      <div class="btns">
+        <button class="btn btn-check" onclick="check(this)">Check</button>
+        <button class="btn btn-ans" onclick="tg('a-li1')">Show answers</button>
+      </div>
+      <div class="reveal ans" id="a-li1">A a restaurant · B a photo · C a pizza · D a park · E a coffee · F a bus</div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n">1B</span>Listen and repeat.</div>
+      <div class="audio-row"><div class="yt-audio" data-video="leadin" data-start="14" data-end="42">🔊 L.01</div></div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n">1C</span>Write five more English words that you know.</div>
+      <ul class="list">
+        <li><span class="num">1</span><input class="fi"></li>
+        <li><span class="num">2</span><input class="fi"></li>
+        <li><span class="num">3</span><input class="fi"></li>
+        <li><span class="num">4</span><input class="fi"></li>
+        <li><span class="num">5</span><input class="fi"></li>
+      </ul>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n">1D</span>Vocabulary Bank · international words. Match the words (1–10) with the photos (A–J).</div>
+      <!-- IMAGES: Vocabulary Bank p.124, photos A–J -->
+      <div class="img-grid">
+        <figure class="ph"><img src="" alt="A"><span class="lbl">A</span></figure>
+        <figure class="ph"><img src="" alt="B"><span class="lbl">B</span></figure>
+        <figure class="ph"><img src="" alt="C"><span class="lbl">C</span></figure>
+        <figure class="ph"><img src="" alt="D"><span class="lbl">D</span></figure>
+        <figure class="ph"><img src="" alt="E"><span class="lbl">E</span></figure>
+        <figure class="ph"><img src="" alt="F"><span class="lbl">F</span></figure>
+        <figure class="ph"><img src="" alt="G"><span class="lbl">G</span></figure>
+        <figure class="ph"><img src="" alt="H"><span class="lbl">H</span></figure>
+        <figure class="ph"><img src="" alt="I"><span class="lbl">I</span></figure>
+        <figure class="ph"><img src="" alt="J"><span class="lbl">J</span></figure>
+      </div>
+      <div class="grid-2">
+        <ul class="list">
+          <li><span class="num">1</span><input class="fi sm" data-a="I"> a bank</li>
+          <li><span class="num">2</span><input class="fi sm" data-a="B"> a camera</li>
+          <li><span class="num">3</span><input class="fi sm" data-a="G"> a computer</li>
+          <li><span class="num">4</span><input class="fi sm" data-a="D"> a menu</li>
+          <li><span class="num">5</span><input class="fi sm" data-a="F"> a hotel</li>
+        </ul>
+        <ul class="list">
+          <li><span class="num">6</span><input class="fi sm" data-a="C"> a passport</li>
+          <li><span class="num">7</span><input class="fi sm" data-a="A"> a phone</li>
+          <li><span class="num">8</span><input class="fi sm" data-a="J"> a supermarket</li>
+          <li><span class="num">9</span><input class="fi sm" data-a="E"> a taxi</li>
+          <li><span class="num">10</span><input class="fi sm" data-a="H"> a university</li>
+        </ul>
+      </div>
+      <div class="btns">
+        <button class="btn btn-check" onclick="check(this)">Check</button>
+        <button class="btn btn-ans" onclick="tg('a-li2')">Show answers</button>
+      </div>
+      <div class="reveal ans" id="a-li2">1 I · 2 B · 3 G · 4 D · 5 F · 6 C · 7 A · 8 J · 9 E · 10 H</div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n">1E</span>Look at the photos again. Listen and repeat.</div>
+      <div class="audio-row"><div class="yt-audio" data-video="leadin" data-start="" data-end="">🔊 VB.L.01</div></div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n">1F</span>Your teacher points to a photo. Say the word.</div>
+    </div>
+
+    <div class="wordwall">
+      <div class="ww-lbl">Game</div>
+      <iframe src="" allowfullscreen></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 3. NUMBERS ═══ -->
+<div class="phase c-vocab">
+  <div class="phase-head" onclick="toggle(this)">
+    <div class="ph-stripe"></div><div class="ph-num">3</div>
+    <div class="ph-title"><h2>Vocabulary · Numbers 0–20</h2><div style="display:flex;align-items:center;gap:10px;"><span class="pbadge">vocabulary</span><span class="arrow">▼</span></div></div>
+  </div>
+  <div class="phase-body">
+
+    <div class="ex">
+      <div class="ex-title"><span class="n">2A</span>Write the words in the box next to the numbers.</div>
+      <div class="wordbox"><span>eight</span><span>five</span><span>four</span><span>nine</span><span>one</span><span>seven</span><span>six</span><span>ten</span><span>three</span><span>two</span><span><s>zero</s></span></div>
+      <div class="grid-2">
+        <ul class="list">
+          <li><span class="num">0</span><span class="model">zero</span></li>
+          <li><span class="num">1</span><input class="fi" data-a="one"></li>
+          <li><span class="num">2</span><input class="fi" data-a="two"></li>
+          <li><span class="num">3</span><input class="fi" data-a="three"></li>
+          <li><span class="num">4</span><input class="fi" data-a="four"></li>
+          <li><span class="num">5</span><input class="fi" data-a="five"></li>
+        </ul>
+        <ul class="list">
+          <li><span class="num">6</span><input class="fi" data-a="six"></li>
+          <li><span class="num">7</span><input class="fi" data-a="seven"></li>
+          <li><span class="num">8</span><input class="fi" data-a="eight"></li>
+          <li><span class="num">9</span><input class="fi" data-a="nine"></li>
+          <li><span class="num">10</span><input class="fi" data-a="ten"></li>
+        </ul>
+      </div>
+      <div class="btns">
+        <button class="btn btn-check" onclick="check(this)">Check</button>
+        <button class="btn btn-ans" onclick="tg('a-n1')">Show answers</button>
+      </div>
+      <div class="reveal ans" id="a-n1">1 one · 2 two · 3 three · 4 four · 5 five · 6 six · 7 seven · 8 eight · 9 nine · 10 ten</div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n">2B</span>Listen and check. Then listen again and repeat.</div>
+      <div class="audio-row"><div class="yt-audio" data-video="leadin" data-start="" data-end="">🔊 L.02</div></div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n">2C</span>Listen and write the numbers.</div>
+      <div class="audio-row"><div class="yt-audio" data-video="leadin" data-start="" data-end="">🔊 L.03</div></div>
+      <ul class="list" style="display:flex;flex-wrap:wrap;gap:14px;">
+        <li style="border:none;"><span class="num">a</span><input class="fi sm"></li>
+        <li style="border:none;"><span class="num">b</span><input class="fi sm"></li>
+        <li style="border:none;"><span class="num">c</span><input class="fi sm"></li>
+        <li style="border:none;"><span class="num">d</span><input class="fi sm"></li>
+        <li style="border:none;"><span class="num">e</span><input class="fi sm"></li>
+        <li style="border:none;"><span class="num">f</span><input class="fi sm"></li>
+      </ul>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n">2D</span>Your teacher says a number. You say the next number.</div>
+      <div class="box box-mint"><span class="model">A: Five.</span> &nbsp; <span class="model">B: Six!</span> &nbsp;…&nbsp; <span class="model">A: Nine.</span> &nbsp; <span class="model">B: Ten!</span></div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n extra">+</span>Numbers 11–20</div>
+      <div class="wordbox">
+        <span>11 eleven</span><span>12 twelve</span><span>13 thirteen</span><span>14 fourteen</span><span>15 fifteen</span>
+        <span>16 sixteen</span><span>17 seventeen</span><span>18 eighteen</span><span>19 nineteen</span><span>20 twenty</span>
+      </div>
+      <div class="btns" style="margin-top:0;">
+        <button class="btn btn-ua" onclick="tg('ua-n')">Пояснення</button>
+      </div>
+      <div class="reveal ua" id="ua-n">
+        <p>13–19 закінчуються на <b>-teen</b>: thir<b>teen</b>, four<b>teen</b>, fif<b>teen</b>… Наголос падає на <b>-teen</b>: thir-TEEN.</p>
+        <p>Зверни увагу на написання: <b>thir</b>teen (не threeteen), <b>fif</b>teen (не fiveteen), eigh<b>teen</b> (одна t).</p>
+        <p>Вік кажемо через <b>I'm</b>: <span class="ex-blue">I'm seventeen.</span> / <span class="ex-blue">I'm 17 years old.</span></p>
+      </div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n extra">+</span>Write the numbers in words.</div>
+      <div class="grid-3">
+        <ul class="list">
+          <li><span class="num">13</span><input class="fi" data-a="thirteen"></li>
+          <li><span class="num">17</span><input class="fi" data-a="seventeen"></li>
+          <li><span class="num">20</span><input class="fi" data-a="twenty"></li>
+        </ul>
+        <ul class="list">
+          <li><span class="num">15</span><input class="fi" data-a="fifteen"></li>
+          <li><span class="num">11</span><input class="fi" data-a="eleven"></li>
+          <li><span class="num">18</span><input class="fi" data-a="eighteen"></li>
+        </ul>
+        <ul class="list">
+          <li><span class="num">12</span><input class="fi" data-a="twelve"></li>
+          <li><span class="num">19</span><input class="fi" data-a="nineteen"></li>
+          <li><span class="num">14</span><input class="fi" data-a="fourteen"></li>
+        </ul>
+      </div>
+      <div class="btns">
+        <button class="btn btn-check" onclick="check(this)">Check</button>
+        <button class="btn btn-ans" onclick="tg('a-n2')">Show answers</button>
+      </div>
+      <div class="reveal ans" id="a-n2">13 thirteen · 17 seventeen · 20 twenty · 15 fifteen · 11 eleven · 18 eighteen · 12 twelve · 19 nineteen · 14 fourteen</div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n extra">+</span>Maths in English! Write the answer in words.</div>
+      <div class="grid-2">
+        <ul class="list">
+          <li>6 + 5 = <input class="fi" data-a="eleven"></li>
+          <li>10 + 7 = <input class="fi" data-a="seventeen"></li>
+          <li>9 + 3 = <input class="fi" data-a="twelve"></li>
+          <li>20 − 6 = <input class="fi" data-a="fourteen"></li>
+        </ul>
+        <ul class="list">
+          <li>8 + 8 = <input class="fi" data-a="sixteen"></li>
+          <li>4 + 4 = <input class="fi" data-a="eight"></li>
+          <li>19 − 6 = <input class="fi" data-a="thirteen"></li>
+          <li>10 + 10 = <input class="fi" data-a="twenty"></li>
+        </ul>
+      </div>
+      <div class="btns">
+        <button class="btn btn-check" onclick="check(this)">Check</button>
+        <button class="btn btn-ans" onclick="tg('a-n3')">Show answers</button>
+      </div>
+      <div class="reveal ans" id="a-n3">eleven · seventeen · twelve · fourteen · sixteen · eight · thirteen · twenty</div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n extra">+</span>Answer.</div>
+      <div class="speak-q">How old are you? — <span class="model">I'm …</span></div>
+      <div class="speak-q">What's your phone number? (say any number: zero – nine – seven …)</div>
+    </div>
+
+    <div class="wordwall">
+      <div class="ww-lbl">Game</div>
+      <iframe src="" allowfullscreen></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 4. DAYS OF THE WEEK ═══ -->
+<div class="phase c-vocab">
+  <div class="phase-head" onclick="toggle(this)">
+    <div class="ph-stripe"></div><div class="ph-num">4</div>
+    <div class="ph-title"><h2>Vocabulary · Days of the week</h2><div style="display:flex;align-items:center;gap:10px;"><span class="pbadge">vocabulary</span><span class="arrow">▼</span></div></div>
+  </div>
+  <div class="phase-body">
+
+    <div class="ex">
+      <div class="ex-title"><span class="n">3A</span>Number the days in the correct order.</div>
+      <div class="grid-2">
+        <ul class="list">
+          <li><input class="fi sm" data-a="5"> Friday</li>
+          <li><span class="model" style="width:54px;text-align:center;display:inline-block;">1</span> Monday</li>
+          <li><input class="fi sm" data-a="3"> Wednesday</li>
+          <li><input class="fi sm" data-a="6"> Saturday</li>
+          <li><input class="fi sm" data-a="4"> Thursday</li>
+          <li><input class="fi sm" data-a="7"> Sunday</li>
+          <li><input class="fi sm" data-a="2"> Tuesday</li>
+        </ul>
+        <table class="gtable" style="align-self:start;">
+          <tr><th>MON</th><th>TUE</th><th>WED</th><th>THU</th><th>FRI</th><th style="background:var(--olive);color:var(--dark2);">SAT</th><th style="background:var(--olive);color:var(--dark2);">SUN</th></tr>
+          <tr><td style="height:60px;"></td><td></td><td></td><td></td><td></td><td style="background:var(--olive-l);"></td><td style="background:var(--olive-l);"></td></tr>
+        </table>
+      </div>
+      <div class="btns">
+        <button class="btn btn-check" onclick="check(this)">Check</button>
+        <button class="btn btn-ans" onclick="tg('a-d1')">Show answers</button>
+      </div>
+      <div class="reveal ans" id="a-d1">1 Monday · 2 Tuesday · 3 Wednesday · 4 Thursday · 5 Friday · 6 Saturday · 7 Sunday</div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n">3B</span>Listen and check. Then listen again and repeat.</div>
+      <div class="audio-row"><div class="yt-audio" data-video="leadin" data-start="" data-end="">🔊 L.04</div></div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n">3C</span>Cover the words in Ex 3A.</div>
+      <div class="speak-q">1 &nbsp;Say five weekdays. <span class="model">Monday …</span></div>
+      <div class="speak-q">2 &nbsp;Say two weekend days.</div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n extra">+</span>Write the missing day.</div>
+      <div class="grid-2">
+        <ul class="list">
+          <li>Monday → <input class="fi" data-a="Tuesday"> → Wednesday</li>
+          <li>Friday → <input class="fi" data-a="Saturday"> → Sunday</li>
+          <li><input class="fi" data-a="Monday"> → Tuesday → Wednesday</li>
+        </ul>
+        <ul class="list">
+          <li>Wednesday → Thursday → <input class="fi" data-a="Friday"></li>
+          <li>Saturday → <input class="fi" data-a="Sunday"> → Monday</li>
+          <li><input class="fi" data-a="Wednesday"> → Thursday → Friday</li>
+        </ul>
+      </div>
+      <div class="btns">
+        <button class="btn btn-check" onclick="check(this)">Check</button>
+        <button class="btn btn-ans" onclick="tg('a-d2')">Show answers</button>
+      </div>
+      <div class="reveal ans" id="a-d2">Tuesday · Saturday · Monday · Friday · Sunday · Wednesday</div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n extra">+</span>Write the full word.</div>
+      <div class="grid-3">
+        <ul class="list">
+          <li><span class="num">THU</span><input class="fi" data-a="Thursday"></li>
+          <li><span class="num">SAT</span><input class="fi" data-a="Saturday"></li>
+        </ul>
+        <ul class="list">
+          <li><span class="num">MON</span><input class="fi" data-a="Monday"></li>
+          <li><span class="num">WED</span><input class="fi" data-a="Wednesday"></li>
+        </ul>
+        <ul class="list">
+          <li><span class="num">FRI</span><input class="fi" data-a="Friday"></li>
+          <li><span class="num">SUN</span><input class="fi" data-a="Sunday"></li>
+        </ul>
+      </div>
+      <div class="btns">
+        <button class="btn btn-check" onclick="check(this)">Check</button>
+        <button class="btn btn-hint" onclick="tg('h-d3')">Підказка</button>
+      </div>
+      <div class="reveal hint" id="h-d3">Дні тижня в англійській завжди пишуться з <b>великої літери</b>: Monday, не monday.</div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n extra">+</span>Answer.</div>
+      <div class="speak-q">What day is it today? — <span class="model">It's …</span></div>
+      <div class="speak-q">What day is it tomorrow?</div>
+      <div class="speak-q">What's your favourite day? Why?</div>
+    </div>
+
+    <div class="wordwall">
+      <div class="ww-lbl">Game</div>
+      <iframe src="" allowfullscreen></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 5. CLASSROOM LANGUAGE ═══ -->
+<div class="phase c-vocab">
+  <div class="phase-head" onclick="toggle(this)">
+    <div class="ph-stripe"></div><div class="ph-num">5</div>
+    <div class="ph-title"><h2>Vocabulary · Classroom language</h2><div style="display:flex;align-items:center;gap:10px;"><span class="pbadge">vocabulary</span><span class="arrow">▼</span></div></div>
+  </div>
+  <div class="phase-body">
+
+    <div class="ex">
+      <div class="ex-title"><span class="n">4A</span>Complete the conversations with the words in the box.</div>
+      <div class="wordbox"><span>don't</span><span>English</span><span>know</span><span>page</span><span>repeat</span><span>thank</span><span>understand</span><span><s>what's</s></span></div>
+      <div class="grid-2">
+        <div class="dlg">
+          <span class="sp">Lin:</span><span>Franco, <span class="model">what's</span> 'lápiz' in English?</span>
+          <span class="sp">Franco:</span><span>I don't <input class="fi" data-a="know">.</span>
+          <span class="sp">Lin:</span><span>Jo, what's 'lápiz' in <input class="fi" data-a="English">?</span>
+          <span class="sp">Jo:</span><span>It's a pencil.</span>
+          <span class="sp">Lin:</span><span><input class="fi" data-a="Thank"> you!</span>
+        </div>
+        <div class="dlg">
+          <span class="sp">Jo:</span><span>It's on <input class="fi" data-a="page"> nine.</span>
+          <span class="sp">Stefan:</span><span>I <input class="fi" data-a="don't|do not"> understand. Can you <input class="fi" data-a="repeat"> that, please?</span>
+          <span class="sp">Jo:</span><span>Yes. Page nine. The page in the book. Six, seven, eight, nine …</span>
+          <span class="sp">Stefan:</span><span>OK, I <input class="fi" data-a="understand">. Thank you.</span>
+        </div>
+      </div>
+      <div class="btns">
+        <button class="btn btn-check" onclick="check(this)">Check</button>
+        <button class="btn btn-ans" onclick="tg('a-c1')">Show answers</button>
+      </div>
+      <div class="reveal ans" id="a-c1">2 know · 3 English · 4 Thank · 5 page · 6 don't · 7 repeat · 8 understand</div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n">4B</span>Listen and check. Then listen again and say the sentences with the speakers.</div>
+      <div class="audio-row"><div class="yt-audio" data-video="leadin" data-start="" data-end="">🔊 L.05</div></div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n">4C</span>Vocabulary Bank · classroom language. Match the verbs and phrases (1–12) with the pictures (A–L).</div>
+      <!-- IMAGES: Vocabulary Bank p.124, classroom language pictures A–L -->
+      <div class="img-grid">
+        <figure class="ph"><img src="" alt="A"><span class="lbl">A</span></figure>
+        <figure class="ph"><img src="" alt="B"><span class="lbl">B</span></figure>
+        <figure class="ph"><img src="" alt="C"><span class="lbl">C</span></figure>
+        <figure class="ph"><img src="" alt="D"><span class="lbl">D</span></figure>
+        <figure class="ph"><img src="" alt="E"><span class="lbl">E</span></figure>
+        <figure class="ph"><img src="" alt="F"><span class="lbl">F</span></figure>
+        <figure class="ph"><img src="" alt="G"><span class="lbl">G</span></figure>
+        <figure class="ph"><img src="" alt="H"><span class="lbl">H</span></figure>
+        <figure class="ph"><img src="" alt="I"><span class="lbl">I</span></figure>
+        <figure class="ph"><img src="" alt="J"><span class="lbl">J</span></figure>
+        <figure class="ph"><img src="" alt="K"><span class="lbl">K</span></figure>
+        <figure class="ph"><img src="" alt="L"><span class="lbl">L</span></figure>
+      </div>
+      <div class="grid-2">
+        <ul class="list">
+          <li><span class="num">1</span><input class="fi sm" data-a="D"> answer</li>
+          <li><span class="num">2</span><input class="fi sm" data-a="C"> ask</li>
+          <li><span class="num">3</span><input class="fi sm" data-a="L"> check your answers</li>
+          <li><span class="num">4</span><input class="fi sm" data-a="K"> choose</li>
+          <li><span class="num">5</span><input class="fi sm" data-a="A"> listen</li>
+          <li><span class="num">6</span><input class="fi sm" data-a="B"> look at</li>
+        </ul>
+        <ul class="list">
+          <li><span class="num">7</span><input class="fi sm" data-a="H"> match</li>
+          <li><span class="num">8</span><input class="fi sm" data-a="G"> read</li>
+          <li><span class="num">9</span><input class="fi sm" data-a="J"> write</li>
+          <li><span class="num">10</span><input class="fi sm" data-a="F"> say 'hello'</li>
+          <li><span class="num">11</span><input class="fi sm" data-a="E"> work alone</li>
+          <li><span class="num">12</span><input class="fi sm" data-a="I"> work in pairs</li>
+        </ul>
+      </div>
+      <div class="btns">
+        <button class="btn btn-check" onclick="check(this)">Check</button>
+        <button class="btn btn-ans" onclick="tg('a-c2')">Show answers</button>
+      </div>
+      <div class="reveal ans" id="a-c2">1 D · 2 C · 3 L · 4 K · 5 A · 6 B · 7 H · 8 G · 9 J · 10 F · 11 E · 12 I</div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n">4D</span>Look at the pictures again. Listen and repeat.</div>
+      <div class="audio-row"><div class="yt-audio" data-video="leadin" data-start="" data-end="">🔊 VB.L.02</div></div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n">4E</span>Your teacher says a classroom instruction. Do the action.</div>
+      <div class="box box-mint"><span class="model">Look at page 6. · Write your name. · Read the question. · Say 'hello'.</span></div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n extra">+</span>What do you say?</div>
+      <div class="cq">
+        <div class="q">1. Ти не знаєш, як англійською «яблуко».</div>
+        <div class="opts">
+          <button class="opt" onclick="pick(this)">Thank you.</button>
+          <button class="opt" data-ok="1" onclick="pick(this)">What's 'яблуко' in English?</button>
+          <button class="opt" onclick="pick(this)">I understand.</button>
+        </div>
+      </div>
+      <div class="cq">
+        <div class="q">2. Викладачка говорить дуже швидко.</div>
+        <div class="opts">
+          <button class="opt" data-ok="1" onclick="pick(this)">Can you repeat that, please?</button>
+          <button class="opt" onclick="pick(this)">It's on page nine.</button>
+          <button class="opt" onclick="pick(this)">What's your name?</button>
+        </div>
+      </div>
+      <div class="cq">
+        <div class="q">3. Ти не розумієш завдання.</div>
+        <div class="opts">
+          <button class="opt" onclick="pick(this)">I know.</button>
+          <button class="opt" onclick="pick(this)">Good morning.</button>
+          <button class="opt" data-ok="1" onclick="pick(this)">I don't understand.</button>
+        </div>
+      </div>
+      <div class="cq">
+        <div class="q">4. Викладачка тобі допомогла.</div>
+        <div class="opts">
+          <button class="opt" data-ok="1" onclick="pick(this)">Thank you!</button>
+          <button class="opt" onclick="pick(this)">I don't know.</button>
+          <button class="opt" onclick="pick(this)">Repeat, please.</button>
+        </div>
+      </div>
+      <div class="cq">
+        <div class="q">5. Ти не знаєш відповіді на питання.</div>
+        <div class="opts">
+          <button class="opt" onclick="pick(this)">I understand.</button>
+          <button class="opt" data-ok="1" onclick="pick(this)">I don't know.</button>
+          <button class="opt" onclick="pick(this)">It's a pencil.</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wordwall">
+      <div class="ww-lbl">Game</div>
+      <iframe src="" allowfullscreen></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 6. LESSON 1 REVIEW + HW ═══ -->
+<div class="phase c-extra">
+  <div class="phase-head" onclick="toggle(this)">
+    <div class="ph-stripe"></div><div class="ph-num">6</div>
+    <div class="ph-title"><h2>Quick quiz · Lesson 1</h2><div style="display:flex;align-items:center;gap:10px;"><span class="pbadge">review</span><span class="arrow">▼</span></div></div>
+  </div>
+  <div class="phase-body">
+    <div class="ex">
+      <div class="cq">
+        <div class="q">1. 17 = ?</div>
+        <div class="opts">
+          <button class="opt" onclick="pick(this)">seventy</button>
+          <button class="opt" data-ok="1" onclick="pick(this)">seventeen</button>
+          <button class="opt" onclick="pick(this)">seven</button>
+        </div>
+      </div>
+      <div class="cq">
+        <div class="q">2. The day after Friday is …</div>
+        <div class="opts">
+          <button class="opt" onclick="pick(this)">Sunday</button>
+          <button class="opt" onclick="pick(this)">Thursday</button>
+          <button class="opt" data-ok="1" onclick="pick(this)">Saturday</button>
+        </div>
+      </div>
+      <div class="cq">
+        <div class="q">3. What's 'книга' ___ English?</div>
+        <div class="opts">
+          <button class="opt" data-ok="1" onclick="pick(this)">in</button>
+          <button class="opt" onclick="pick(this)">on</button>
+          <button class="opt" onclick="pick(this)">is</button>
+        </div>
+      </div>
+      <div class="cq">
+        <div class="q">4. Can you ___ that, please?</div>
+        <div class="opts">
+          <button class="opt" onclick="pick(this)">understand</button>
+          <button class="opt" data-ok="1" onclick="pick(this)">repeat</button>
+          <button class="opt" onclick="pick(this)">know</button>
+        </div>
+      </div>
+      <div class="cq">
+        <div class="q">5. 12 = ?</div>
+        <div class="opts">
+          <button class="opt" onclick="pick(this)">twenty</button>
+          <button class="opt" onclick="pick(this)">eleven</button>
+          <button class="opt" data-ok="1" onclick="pick(this)">twelve</button>
+        </div>
+      </div>
+      <div class="cq">
+        <div class="q">6. Weekend days are …</div>
+        <div class="opts">
+          <button class="opt" onclick="pick(this)">Friday and Saturday</button>
+          <button class="opt" data-ok="1" onclick="pick(this)">Saturday and Sunday</button>
+          <button class="opt" onclick="pick(this)">Sunday and Monday</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="phase c-hw">
+  <div class="phase-head" onclick="toggle(this)">
+    <div class="ph-stripe"></div><div class="ph-num">HW</div>
+    <div class="ph-title"><h2>Homework · Lesson 1</h2><div style="display:flex;align-items:center;gap:10px;"><span class="pbadge">homework</span><span class="arrow">▼</span></div></div>
+  </div>
+  <div class="phase-body">
+    <div class="ex">
+      <div class="ex-title"><span class="n">1</span>Write the numbers 1–20 in words.</div>
+      <textarea class="wa" placeholder="one, two, three …"></textarea>
+    </div>
+    <div class="ex">
+      <div class="ex-title"><span class="n">2</span>Write the days of the week. Which is your favourite day?</div>
+      <textarea class="wa" placeholder="Monday, …"></textarea>
+    </div>
+    <div class="ex">
+      <div class="ex-title"><span class="n">3</span>Write ten English words you see around you: in your phone, in the street, at university.</div>
+      <textarea class="wa" placeholder="a bus, a phone, …"></textarea>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════ LESSON 2 ════════════════════════ -->
+<div class="lesson-divider"><span>Lesson 2 · 1A Hello</span></div>
+
+<!-- ═══ 7. VLOG ═══ -->
+<div class="phase c-listen">
+  <div class="phase-head" onclick="toggle(this)">
+    <div class="ph-stripe"></div><div class="ph-num">7</div>
+    <div class="ph-title"><h2>BBC Vlogs · Where are you from?</h2><div style="display:flex;align-items:center;gap:10px;"><span class="pbadge">video</span><span class="arrow">▼</span></div></div>
+  </div>
+  <div class="phase-body">
+    <div class="ex">
+      <div class="ex-title"><span class="n">1</span>Read the question: <span class="model">Where are you from?</span></div>
+    </div>
+    <div class="ex">
+      <div class="ex-title"><span class="n">2</span>Watch the video. How many speakers are from England?</div>
+      <!-- VIDEO: Unit 1 Vlogs — local file -->
+      <div class="video-box"><video controls src=""></video></div>
+      <ul class="list" style="margin-top:12px;"><li>Speakers from England: <input class="fi sm"></li></ul>
+    </div>
+    <div class="ex">
+      <div class="ex-title"><span class="n extra">+</span>Watch again. Write the countries and cities you hear.</div>
+      <textarea class="wa" placeholder="England, London, …"></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 8. LISTENING ═══ -->
+<div class="phase c-listen">
+  <div class="phase-head" onclick="toggle(this)">
+    <div class="ph-stripe"></div><div class="ph-num">8</div>
+    <div class="ph-title"><h2>Listening · Hello</h2><div style="display:flex;align-items:center;gap:10px;"><span class="pbadge">listening</span><span class="arrow">▼</span></div></div>
+  </div>
+  <div class="phase-body">
+    <div class="ex">
+      <div class="ex-title"><span class="n">1A</span>Listen and match the conversations (1 and 2) with the photos (A and B).</div>
+      <!-- IMAGES: p.8, photos A and B -->
+      <div class="img-grid big">
+        <figure class="ph"><img src="" alt="A"><span class="lbl">A</span></figure>
+        <figure class="ph"><img src="" alt="B"><span class="lbl">B</span></figure>
+      </div>
+      <div class="audio-row"><div class="yt-audio" data-video="unit1" data-start="" data-end="">🔊 1.01</div></div>
+      <ul class="list">
+        <li>Conversation 1 → photo <input class="fi sm"></li>
+        <li>Conversation 2 → photo <input class="fi sm"></li>
+      </ul>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n">1B</span>Match the names with the countries and cities.</div>
+      <div class="wordbox"><span>the UK</span><span>Canada</span><span>China</span><span style="background:var(--mint-l);">Beijing</span><span style="background:var(--mint-l);">Toronto</span><span style="background:var(--mint-l);">Manchester</span><span style="background:var(--mint-l);">Shanghai</span><span style="background:var(--mint-l);">Vancouver</span><span style="background:var(--mint-l);">London</span></div>
+      <table class="ctable" style="max-width:640px;">
+        <tr><th>name</th><th>country</th><th>city</th></tr>
+        <tr><td><b>James</b></td><td class="model">Canada</td><td class="model">Vancouver</td></tr>
+        <tr><td><b>Sonia</b></td><td><input class="fi"></td><td><input class="fi"></td></tr>
+        <tr><td><b>Jack</b></td><td><input class="fi"></td><td><input class="fi"></td></tr>
+      </table>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n">1C</span>Listen again and check.</div>
+      <div class="sub">Use the 1.01 audio above.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 9. GRAMMAR ═══ -->
+<div class="phase c-grammar">
+  <div class="phase-head" onclick="toggle(this)">
+    <div class="ph-stripe"></div><div class="ph-num">9</div>
+    <div class="ph-title"><h2>Grammar · present simple be: I, you</h2><div style="display:flex;align-items:center;gap:10px;"><span class="pbadge">grammar</span><span class="arrow">▼</span></div></div>
+  </div>
+  <div class="phase-body">
+
+    <div class="ex">
+      <div class="ex-title"><span class="n">2A</span>Complete the sentences with <i>am</i>, <i>'m</i> or <i>are</i>.</div>
+      <div class="dlg">
+        <span class="sp">James:</span><span>Are you a student?</span>
+        <span class="sp">Sonia:</span><span>Yes, I am. <input class="fi" data-a="Are"> you?</span>
+        <span class="sp">James:</span><span>Yes, I <input class="fi" data-a="am">. What's your name?</span>
+        <span class="sp">Sonia:</span><span>I'm Sonia.</span>
+        <span class="sp">James:</span><span>I <input class="fi" data-a="'m|m"> James.</span>
+      </div>
+      <div class="btns">
+        <button class="btn btn-check" onclick="check(this)">Check</button>
+        <button class="btn btn-ans" onclick="tg('a-g1')">Show answers</button>
+      </div>
+      <div class="reveal ans" id="a-g1">1 Are · 2 am · 3 'm</div>
+    </div>
+
+    <!-- GRAMMAR BANK -->
+    <div class="ex">
+      <div class="ex-title"><span class="n">GB</span>Grammar Bank · present simple be: I, you</div>
+      <div class="rule">Use <b>be</b> in the present simple to say your name, your country and your age.<br><span class="ex-blue">I'm Nadia. I'm from Argentina. I'm seven.</span></div>
+      <div class="rule">We use <i>be</i> with a subject pronoun. <span class="ex-blue">I'm from Canada.</span> NOT <s>Am from Canada.</s></div>
+
+      <div class="grid-2">
+        <div>
+          <div class="g-head">Positive (+)</div>
+          <table class="gtable">
+            <tr><th>subject</th><th>be</th><th>phrase</th></tr>
+            <tr><td>I</td><td class="hl">'m / am</td><td>Ottavia. / nine.</td></tr>
+            <tr><td>You</td><td class="hl">'re / are</td><td>a student. / from the UK.</td></tr>
+          </table>
+          <div class="rule">We use <b>'</b> for a missing letter: I <s>a</s>m → <b>I'm</b> &nbsp; You <s>a</s>re → <b>You're</b><br>We use contractions in speaking and in messages to friends. <span class="ex-blue">I'm Tracy. You're a teacher.</span></div>
+
+          <div class="g-head">Negative (−)</div>
+          <table class="gtable">
+            <tr><th>subject</th><th>be + not</th><th>phrase</th></tr>
+            <tr><td>I</td><td class="hl">'m not / am not</td><td>John. / in Paris.</td></tr>
+            <tr><td>You</td><td class="hl">aren't / are not</td><td>from Spain. / American.</td></tr>
+          </table>
+          <div class="rule">We can also say <i>You're not</i>. <span class="ex-blue">You're not American.</span></div>
+        </div>
+        <div>
+          <div class="g-head"><i>Yes/No</i> questions</div>
+          <div class="rule"><span class="ex-blue">You are a student.</span> → <span class="ex-blue">Are you a student?</span></div>
+          <table class="gtable">
+            <tr><th>be</th><th>subject</th><th>phrase</th></tr>
+            <tr><td class="hl">Am</td><td>I</td><td>in class A1?</td></tr>
+            <tr><td class="hl">Are</td><td>you</td><td>OK?</td></tr>
+          </table>
+
+          <div class="g-head">Short answers</div>
+          <table class="gtable">
+            <tr><th>Yes/No</th><th>subject</th><th>be</th></tr>
+            <tr><td>Yes,</td><td>I</td><td class="hl">am.</td></tr>
+            <tr><td>No,</td><td>I</td><td class="hl">'m not.</td></tr>
+            <tr><td>Yes,</td><td>you</td><td class="hl">are.</td></tr>
+            <tr><td>No,</td><td>you</td><td class="hl">aren't.</td></tr>
+          </table>
+          <div class="rule">We don't use contractions with short answers with <i>yes</i>.<br><span class="ex-blue">Yes, I am.</span> NOT <s>Yes, I'm.</s> &nbsp; <span class="ex-blue">Yes, you are.</span> NOT <s>Yes, you're.</s></div>
+
+          <div class="g-head"><i>Wh-</i> questions with <i>Where</i></div>
+          <table class="gtable">
+            <tr><th>Where</th><th>be</th><th>subject</th></tr>
+            <tr><td>Where</td><td class="hl">am</td><td>I?</td></tr>
+            <tr><td>Where</td><td class="hl">are</td><td>you from?</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="btns">
+        <button class="btn btn-ua" onclick="tg('ua-g')">Пояснення українською</button>
+      </div>
+      <div class="reveal ua" id="ua-g">
+        <p><b>Be</b> = «бути». В українській ми часто його пропускаємо: «Я студент», «Мені 17». В англійській <b>без нього речення не буває</b>: <span class="ex-blue">I am a student.</span> <span class="ex-blue">I am 17.</span></p>
+        <p><b>I</b> → <b>am</b> (I'm). <b>You</b> → <b>are</b> (you're). Інших варіантів з I та you немає.</p>
+        <p><b>Вік</b> кажемо теж через be: <span class="ex-blue">I'm 17.</span> або <span class="ex-blue">I'm 17 years old.</span> Не <s>I have 17</s> і не <s>My 17 years old</s>.</p>
+        <p><b>I'm ≠ My.</b> <b>I'm</b> = «я є» (I'm Oleh, I'm 17, I'm from Lviv). <b>My</b> = «мій / моя» і після нього завжди йде іменник: <span class="ex-blue">My name is Oleh.</span> <span class="ex-blue">My city is Lviv.</span></p>
+        <p><b>Заперечення:</b> додаємо <b>not</b> після am/are: I'm <b>not</b>, you <b>aren't</b>. Форми «amn't» не існує, тільки <b>I'm not</b>.</p>
+        <p><b>Питання:</b> міняємо місцями: <span class="ex-blue">You are</span> → <span class="ex-blue">Are you…?</span> Коротка відповідь повторює дієслово: <span class="ex-blue">Yes, I am.</span> / <span class="ex-blue">No, I'm not.</span> У відповіді «так» скорочення не ставимо: не <s>Yes, I'm.</s></p>
+        <p><b>Where are you from?</b> Українською «Звідки ти?», а англійською from стоїть у кінці.</p>
+      </div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n">GB1</span>Complete the conversation with the words in the box.</div>
+      <div class="wordbox"><span>am</span><span>are (x2)</span><span>I (x2)</span><span><s>'m</s></span><span>not</span><span>you</span></div>
+      <div class="dlg">
+        <span class="sp">A:</span><span>Hello, I<span class="model">'m</span> Sue.</span>
+        <span class="sp">B:</span><span>Hi, <input class="fi sm" data-a="I">'m Tony.</span>
+        <span class="sp">A:</span><span><input class="fi" data-a="Are"> you from the USA?</span>
+        <span class="sp">B:</span><span>No, I'm <input class="fi" data-a="not">.</span>
+        <span class="sp">A:</span><span>Where <input class="fi" data-a="are"> you from?</span>
+        <span class="sp">B:</span><span>I'm from Canada. And you? Are <input class="fi" data-a="you"> from Australia?</span>
+        <span class="sp">A:</span><span>Yes, I <input class="fi" data-a="am">.</span>
+        <span class="sp">B:</span><span>Where in Australia?</span>
+        <span class="sp">A:</span><span><input class="fi sm" data-a="I">'m from Brisbane.</span>
+        <span class="sp">B:</span><span>Nice to meet you.</span>
+        <span class="sp">A:</span><span>And you.</span>
+      </div>
+      <div class="btns">
+        <button class="btn btn-check" onclick="check(this)">Check</button>
+        <button class="btn btn-ans" onclick="tg('a-g2')">Show answers</button>
+      </div>
+      <div class="reveal ans" id="a-g2">2 I · 3 Are · 4 not · 5 are · 6 you · 7 am · 8 I</div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n">GB2</span>Change the verbs (<i>am, are</i>) to contractions (<i>'m, 're</i>).</div>
+      <div class="sub">Write the contraction. Careful: one sentence stays the same!</div>
+      <div class="grid-2">
+        <div class="dlg">
+          <span class="sp">A:</span><span>Hi Gavin, how are you?</span>
+          <span class="sp">B:</span><span>Hey Leah. (I am) <input class="fi" data-a="I'm"> well, thanks. Where are you?</span>
+          <span class="sp">A:</span><span>(I am) <input class="fi" data-a="I'm"> in South Africa.</span>
+          <span class="sp">B:</span><span>Really! (You are) <input class="fi" data-a="You're"> in South Africa! Where in South Africa?</span>
+          <span class="sp">A:</span><span>(I am) <input class="fi" data-a="I'm"> in Cape Town today and in Johannesburg tomorrow. Are you well?</span>
+          <span class="sp">B:</span><span>Yes, I am. And you?</span>
+          <span class="sp">A:</span><span>(I am) <input class="fi" data-a="I'm"> very well, thank you.</span>
+        </div>
+        <div class="dlg">
+          <span class="sp">A:</span><span>Hello. Are you a teacher?</span>
+          <span class="sp">B:</span><span>No, (I am) <input class="fi" data-a="I'm"> not.</span>
+          <span class="sp">A:</span><span>OK, (you are) <input class="fi" data-a="you're"> a student.</span>
+          <span class="sp">B:</span><span>Yes, I am. (I am) <input class="fi" data-a="I'm"> Elif Buruk.</span>
+          <span class="sp">A:</span><span>Where are you from, Elif?</span>
+          <span class="sp">B:</span><span>(I am) <input class="fi" data-a="I'm"> from Turkey.</span>
+          <span class="sp">A:</span><span>OK. (You are) <input class="fi" data-a="You're"> in class A1.</span>
+        </div>
+      </div>
+      <div class="btns">
+        <button class="btn btn-check" onclick="check(this)">Check</button>
+        <button class="btn btn-hint" onclick="tg('h-g3')">Підказка</button>
+        <button class="btn btn-ans" onclick="tg('a-g3')">Show answers</button>
+      </div>
+      <div class="reveal hint" id="h-g3">Подивись на «Yes, I am.» Чому тут скорочення не можна? Перечитай правило про short answers.</div>
+      <div class="reveal ans" id="a-g3">1: I'm · I'm · You're · I'm · I'm (Yes, I am stays the same) &nbsp;|&nbsp; 2: I'm · you're · I'm · I'm · You're</div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n extra">+</span><i>I'm</i> or <i>My</i>?</div>
+      <div class="grid-2">
+        <ul class="list">
+          <li><span class="num">1</span><input class="fi sm" data-a="My"> name is Oleh.</li>
+          <li><span class="num">2</span><input class="fi sm" data-a="I'm"> 17.</li>
+          <li><span class="num">3</span><input class="fi sm" data-a="I'm"> from Ukraine.</li>
+          <li><span class="num">4</span><input class="fi sm" data-a="My"> city is Lviv.</li>
+        </ul>
+        <ul class="list">
+          <li><span class="num">5</span><input class="fi sm" data-a="I'm"> a student.</li>
+          <li><span class="num">6</span><input class="fi sm" data-a="My"> university is in Kyiv.</li>
+          <li><span class="num">7</span><input class="fi sm" data-a="I'm"> not from Poland.</li>
+          <li><span class="num">8</span><input class="fi sm" data-a="My"> phone is new.</li>
+        </ul>
+      </div>
+      <div class="btns">
+        <button class="btn btn-check" onclick="check(this)">Check</button>
+        <button class="btn btn-hint" onclick="tg('h-g4')">Підказка</button>
+        <button class="btn btn-ans" onclick="tg('a-g4')">Show answers</button>
+      </div>
+      <div class="reveal hint" id="h-g4"><b>My</b> = мій/моя, після нього <b>річ</b> (name, city, phone). <b>I'm</b> = я (є), після нього <b>хто я, звідки, скільки років</b>.</div>
+      <div class="reveal ans" id="a-g4">1 My · 2 I'm · 3 I'm · 4 My · 5 I'm · 6 My · 7 I'm · 8 My</div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n extra">+</span>Make the sentences negative.</div>
+      <ul class="list">
+        <li><span class="num">1</span>I'm from Poland. → <input class="fi wide" data-a="I'm not from Poland.|I am not from Poland."></li>
+        <li><span class="num">2</span>I'm 20. → <input class="fi wide" data-a="I'm not 20.|I am not 20."></li>
+        <li><span class="num">3</span>You're a teacher. → <input class="fi wide" data-a="You aren't a teacher.|You're not a teacher.|You are not a teacher."></li>
+        <li><span class="num">4</span>You're from Lviv. → <input class="fi wide" data-a="You aren't from Lviv.|You're not from Lviv.|You are not from Lviv."></li>
+        <li><span class="num">5</span>I'm a doctor. → <input class="fi wide" data-a="I'm not a doctor.|I am not a doctor."></li>
+      </ul>
+      <div class="btns">
+        <button class="btn btn-check" onclick="check(this)">Check</button>
+        <button class="btn btn-ans" onclick="tg('a-g5')">Show answers</button>
+      </div>
+      <div class="reveal ans" id="a-g5">1 I'm not from Poland. · 2 I'm not 20. · 3 You aren't / You're not a teacher. · 4 You aren't / You're not from Lviv. · 5 I'm not a doctor.</div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n extra">+</span>Write the questions. Then answer them about you.</div>
+      <ul class="list">
+        <li><span class="num">1</span>you / a student → <input class="fi wide" data-a="Are you a student?"></li>
+        <li><span class="num">2</span>you / from Kyiv → <input class="fi wide" data-a="Are you from Kyiv?"></li>
+        <li><span class="num">3</span>you / 18 → <input class="fi wide" data-a="Are you 18?|Are you eighteen?"></li>
+        <li><span class="num">4</span>where / you / from → <input class="fi wide" data-a="Where are you from?"></li>
+        <li><span class="num">5</span>I / in class A1 → <input class="fi wide" data-a="Am I in class A1?"></li>
+      </ul>
+      <div class="btns">
+        <button class="btn btn-check" onclick="check(this)">Check</button>
+        <button class="btn btn-ans" onclick="tg('a-g6')">Show answers</button>
+      </div>
+      <div class="reveal ans" id="a-g6">1 Are you a student? · 2 Are you from Kyiv? · 3 Are you 18? · 4 Where are you from? · 5 Am I in class A1?</div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n extra">+</span>Put the words in the correct order.</div>
+      <ul class="list">
+        <li><span class="num">1</span>am / I / Oleh → <input class="fi wide" data-a="I am Oleh."></li>
+        <li><span class="num">2</span>from / I'm / Ukraine → <input class="fi wide" data-a="I'm from Ukraine."></li>
+        <li><span class="num">3</span>you / are / OK → <input class="fi wide" data-a="Are you OK?"></li>
+        <li><span class="num">4</span>not / I'm / 18 → <input class="fi wide" data-a="I'm not 18."></li>
+        <li><span class="num">5</span>are / where / from / you → <input class="fi wide" data-a="Where are you from?"></li>
+      </ul>
+      <div class="btns">
+        <button class="btn btn-check" onclick="check(this)">Check</button>
+        <button class="btn btn-ans" onclick="tg('a-g7')">Show answers</button>
+      </div>
+      <div class="reveal ans" id="a-g7">1 I am Oleh. · 2 I'm from Ukraine. · 3 Are you OK? · 4 I'm not 18. · 5 Where are you from?</div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n extra">+</span>Find the mistake. Write the correct sentence.</div>
+      <ul class="list">
+        <li><span class="num">1</span>My 17 years old. → <input class="fi wide" data-a="I'm 17 years old.|I am 17 years old.|I'm 17.|I am 17.|I'm seventeen.|I'm seventeen years old."></li>
+        <li><span class="num">2</span>I from Ukraine. → <input class="fi wide" data-a="I'm from Ukraine.|I am from Ukraine."></li>
+        <li><span class="num">3</span>Yes, I'm. → <input class="fi wide" data-a="Yes, I am."></li>
+        <li><span class="num">4</span>No, I amn't. → <input class="fi wide" data-a="No, I'm not.|No, I am not."></li>
+        <li><span class="num">5</span>Where you are from? → <input class="fi wide" data-a="Where are you from?"></li>
+        <li><span class="num">6</span>I'm name is Oleh. → <input class="fi wide" data-a="My name is Oleh."></li>
+      </ul>
+      <div class="btns">
+        <button class="btn btn-check" onclick="check(this)">Check</button>
+        <button class="btn btn-ans" onclick="tg('a-g8')">Show answers</button>
+      </div>
+      <div class="reveal ans" id="a-g8">1 I'm 17 (years old). · 2 I'm from Ukraine. · 3 Yes, I am. · 4 No, I'm not. · 5 Where are you from? · 6 My name is Oleh.</div>
+    </div>
+
+    <div class="wordwall">
+      <div class="ww-lbl">Game</div>
+      <iframe src="" allowfullscreen></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 10. CONVERSATION ═══ -->
+<div class="phase c-listen">
+  <div class="phase-head" onclick="toggle(this)">
+    <div class="ph-stripe"></div><div class="ph-num">10</div>
+    <div class="ph-title"><h2>Nice to meet you!</h2><div style="display:flex;align-items:center;gap:10px;"><span class="pbadge">listening · speaking</span><span class="arrow">▼</span></div></div>
+  </div>
+  <div class="phase-body">
+    <div class="ex">
+      <div class="ex-title"><span class="n">3A</span>Complete the conversation.</div>
+      <div class="dlg">
+        <span class="sp">A:</span><span>Hello, I<span class="model">'m</span> Shanaya.</span>
+        <span class="sp">B:</span><span>Hi, Shanaya, <input class="fi sm" data-a="I">'m Ben. Nice to meet you.</span>
+        <span class="sp">A:</span><span>You too. Where <input class="fi" data-a="are"> you from, Ben?</span>
+        <span class="sp">B:</span><span><input class="fi sm" data-a="I">'m from Germany.</span>
+        <span class="sp">A:</span><span>Oh, where in Germany?</span>
+        <span class="sp">B:</span><span>From Berlin.</span>
+        <span class="sp">A:</span><span><input class="fi" data-a="Are"> you a student here?</span>
+        <span class="sp">B:</span><span>Yes, I <input class="fi" data-a="am">. Are <input class="fi" data-a="you"> from the UK, Shanaya?</span>
+        <span class="sp">A:</span><span>No, I'm <input class="fi" data-a="not">. I <input class="fi" data-a="'m|m"> from India.</span>
+      </div>
+      <div class="btns">
+        <button class="btn btn-check" onclick="check(this)">Check</button>
+        <button class="btn btn-ans" onclick="tg('a-s1')">Show answers</button>
+      </div>
+      <div class="reveal ans" id="a-s1">2 I · 3 are · 4 I · 5 Are · 6 am · 7 you · 8 not · 9 'm</div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n">3B</span>Listen and check.</div>
+      <div class="audio-row"><div class="yt-audio" data-video="unit1" data-start="" data-end="">🔊 1.02</div></div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n">3C</span>Complete the sentence about you.</div>
+      <ul class="list">
+        <li>I'm <input class="fi" placeholder="first name">. I'm from <input class="fi" placeholder="city"> in <input class="fi" placeholder="country">.</li>
+      </ul>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n">3D</span>Say your name, country and town or city. Use Ex 3A to help you.</div>
+      <div class="box box-mint"><span class="model">A: Hello, I'm …</span><br><span class="model">B: Hi, I'm …</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 11. GREETINGS ═══ -->
+<div class="phase c-vocab">
+  <div class="phase-head" onclick="toggle(this)">
+    <div class="ph-stripe"></div><div class="ph-num">11</div>
+    <div class="ph-title"><h2>Vocabulary · Hello and goodbye</h2><div style="display:flex;align-items:center;gap:10px;"><span class="pbadge">vocabulary</span><span class="arrow">▼</span></div></div>
+  </div>
+  <div class="phase-body">
+    <div class="ex">
+      <div class="ex-title"><span class="n">4</span>Look at the pictures. Complete 1–10 with the greetings in the box.</div>
+      <div class="wordbox"><span>Bye</span><span>Good afternoon</span><span>Goodbye</span><span>Good evening</span><span>Good morning</span><span>Good night</span><span>Hi</span><span><s>Hello</s></span><span>Hey</span><span>See you</span></div>
+      <!-- IMAGES: p.9, greetings pictures (1–3, 4–5, 6, 7–9, 10) -->
+      <div class="img-grid big">
+        <figure class="ph"><img src="" alt="1–3"><span class="lbl">1–3</span></figure>
+        <figure class="ph"><img src="" alt="4–5"><span class="lbl">4–5</span></figure>
+        <figure class="ph"><img src="" alt="6"><span class="lbl">6</span></figure>
+        <figure class="ph"><img src="" alt="7–9"><span class="lbl">7–9</span></figure>
+        <figure class="ph"><img src="" alt="10"><span class="lbl">10</span></figure>
+      </div>
+      <div class="grid-2">
+        <ul class="list">
+          <li><span class="num">1</span><span class="model">Hello</span></li>
+          <li><span class="num">2</span><input class="fi" data-a="Hi|Hey"></li>
+          <li><span class="num">3</span><input class="fi" data-a="Hi|Hey"></li>
+          <li><span class="num">4</span><input class="fi" data-a="Good morning"> <span class="sub" style="margin:0;">(a.m.)</span></li>
+          <li><span class="num">5</span><input class="fi" data-a="Good afternoon"> <span class="sub" style="margin:0;">(p.m.)</span></li>
+        </ul>
+        <ul class="list">
+          <li><span class="num">6</span><input class="fi" data-a="Good evening"></li>
+          <li><span class="num">7</span><input class="fi" data-a="Bye|Goodbye|See you"></li>
+          <li><span class="num">8</span><input class="fi" data-a="Bye|Goodbye|See you"></li>
+          <li><span class="num">9</span><input class="fi" data-a="Bye|Goodbye|See you"></li>
+          <li><span class="num">10</span><input class="fi" data-a="Good night"></li>
+        </ul>
+      </div>
+      <div class="btns">
+        <button class="btn btn-check" onclick="check(this)">Check</button>
+        <button class="btn btn-ans" onclick="tg('a-v1')">Show answers</button>
+      </div>
+      <div class="reveal ans" id="a-v1">1–3 Hello, Hi, Hey · 4 Good morning · 5 Good afternoon · 6 Good evening · 7–9 Bye, Goodbye, See you · 10 Good night</div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n extra">+</span>Hello or goodbye?</div>
+      <div class="grid-2">
+        <div>
+          <div class="cq"><div class="q">Hey!</div><div class="opts"><button class="opt" data-ok="1" onclick="pick(this)">hello</button><button class="opt" onclick="pick(this)">goodbye</button></div></div>
+          <div class="cq"><div class="q">See you!</div><div class="opts"><button class="opt" onclick="pick(this)">hello</button><button class="opt" data-ok="1" onclick="pick(this)">goodbye</button></div></div>
+          <div class="cq"><div class="q">Good morning!</div><div class="opts"><button class="opt" data-ok="1" onclick="pick(this)">hello</button><button class="opt" onclick="pick(this)">goodbye</button></div></div>
+        </div>
+        <div>
+          <div class="cq"><div class="q">Good night!</div><div class="opts"><button class="opt" onclick="pick(this)">hello</button><button class="opt" data-ok="1" onclick="pick(this)">goodbye</button></div></div>
+          <div class="cq"><div class="q">Bye!</div><div class="opts"><button class="opt" onclick="pick(this)">hello</button><button class="opt" data-ok="1" onclick="pick(this)">goodbye</button></div></div>
+          <div class="cq"><div class="q">Good evening!</div><div class="opts"><button class="opt" data-ok="1" onclick="pick(this)">hello</button><button class="opt" onclick="pick(this)">goodbye</button></div></div>
+        </div>
+      </div>
+      <div class="btns">
+        <button class="btn btn-hint" onclick="tg('h-v2')">Підказка</button>
+      </div>
+      <div class="reveal hint" id="h-v2"><b>Good evening</b> = «добрий вечір», це привітання. <b>Good night</b> = «на добраніч», так прощаються ввечері.</div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n extra">+</span>What do you say?</div>
+      <div class="cq">
+        <div class="q">1. 8:30 a.m. You meet your teacher at university.</div>
+        <div class="opts"><button class="opt" onclick="pick(this)">Good evening.</button><button class="opt" data-ok="1" onclick="pick(this)">Good morning.</button><button class="opt" onclick="pick(this)">Good night.</button></div>
+      </div>
+      <div class="cq">
+        <div class="q">2. 3:00 p.m. You meet a new student.</div>
+        <div class="opts"><button class="opt" data-ok="1" onclick="pick(this)">Good afternoon.</button><button class="opt" onclick="pick(this)">Good morning.</button><button class="opt" onclick="pick(this)">See you.</button></div>
+      </div>
+      <div class="cq">
+        <div class="q">3. 7:00 p.m. You go to a restaurant.</div>
+        <div class="opts"><button class="opt" onclick="pick(this)">Good night.</button><button class="opt" onclick="pick(this)">Good afternoon.</button><button class="opt" data-ok="1" onclick="pick(this)">Good evening.</button></div>
+      </div>
+      <div class="cq">
+        <div class="q">4. 11:00 p.m. You go to bed.</div>
+        <div class="opts"><button class="opt" data-ok="1" onclick="pick(this)">Good night.</button><button class="opt" onclick="pick(this)">Good evening.</button><button class="opt" onclick="pick(this)">Hi.</button></div>
+      </div>
+      <div class="cq">
+        <div class="q">5. Your friend goes home. You meet again tomorrow.</div>
+        <div class="opts"><button class="opt" onclick="pick(this)">Hello.</button><button class="opt" data-ok="1" onclick="pick(this)">See you!</button><button class="opt" onclick="pick(this)">Good morning.</button></div>
+      </div>
+    </div>
+
+    <div class="wordwall">
+      <div class="ww-lbl">Game</div>
+      <iframe src="" allowfullscreen></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 12. COUNTRIES ═══ -->
+<div class="phase c-vocab">
+  <div class="phase-head" onclick="toggle(this)">
+    <div class="ph-stripe"></div><div class="ph-num">12</div>
+    <div class="ph-title"><h2>Vocabulary · Countries and nationalities</h2><div style="display:flex;align-items:center;gap:10px;"><span class="pbadge">vocabulary</span><span class="arrow">▼</span></div></div>
+  </div>
+  <div class="phase-body">
+    <div class="ex">
+      <div class="ex-title"><span class="n">6</span>Write five countries in English.</div>
+      <ul class="list" style="display:flex;flex-wrap:wrap;gap:12px;">
+        <li style="border:none;"><input class="fi"></li><li style="border:none;"><input class="fi"></li><li style="border:none;"><input class="fi"></li><li style="border:none;"><input class="fi"></li><li style="border:none;"><input class="fi"></li>
+      </ul>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n">VB1</span>Vocabulary Bank · Complete the table with the correct nationalities.</div>
+      <div class="grid-2">
+        <table class="ctable">
+          <tr><th>country</th><th>nationality</th></tr>
+          <tr class="grp"><td></td><td>-an / -ian</td></tr>
+          <tr><td>Argentina</td><td class="model">Argentinian</td></tr>
+          <tr><td>Australia</td><td><input class="fi" data-a="Australian"></td></tr>
+          <tr><td>Brazil</td><td><input class="fi" data-a="Brazilian"></td></tr>
+          <tr><td>Colombia</td><td><input class="fi" data-a="Colombian"></td></tr>
+          <tr><td>India</td><td><input class="fi" data-a="Indian"></td></tr>
+          <tr><td>Italy</td><td><input class="fi" data-a="Italian"></td></tr>
+          <tr><td>Mexico</td><td><input class="fi" data-a="Mexican"></td></tr>
+          <tr><td>the US / the USA</td><td><input class="fi" data-a="American"></td></tr>
+          <tr><td>South Africa</td><td><input class="fi" data-a="South African"></td></tr>
+          <tr><td>South Korea</td><td><input class="fi" data-a="South Korean|Korean"></td></tr>
+          <tr><td><b>Ukraine</b></td><td><input class="fi" data-a="Ukrainian"></td></tr>
+        </table>
+        <table class="ctable" style="align-self:start;">
+          <tr><th>country</th><th>nationality</th></tr>
+          <tr class="grp"><td></td><td>-ish</td></tr>
+          <tr><td>Poland</td><td class="model">Polish</td></tr>
+          <tr><td>Spain</td><td><input class="fi" data-a="Spanish"></td></tr>
+          <tr><td>Turkey</td><td><input class="fi" data-a="Turkish"></td></tr>
+          <tr><td>the UK</td><td><input class="fi" data-a="British"></td></tr>
+          <tr class="grp"><td></td><td>-ese</td></tr>
+          <tr><td>China</td><td class="model">Chinese</td></tr>
+          <tr><td>Vietnam</td><td><input class="fi" data-a="Vietnamese"></td></tr>
+          <tr><td>Japan</td><td><input class="fi" data-a="Japanese"></td></tr>
+          <tr class="grp"><td></td><td>other</td></tr>
+          <tr><td>France</td><td class="model">French</td></tr>
+          <tr><td>Germany</td><td class="model">German</td></tr>
+          <tr><td>Switzerland</td><td class="model">Swiss</td></tr>
+        </table>
+      </div>
+      <div class="btns">
+        <button class="btn btn-check" onclick="check(this)">Check</button>
+        <button class="btn btn-ans" onclick="tg('a-co1')">Show answers</button>
+      </div>
+      <div class="reveal ans" id="a-co1">Australian · Brazilian · Colombian · Indian · Italian · Mexican · American · South African · South Korean · Ukrainian · Spanish · Turkish · British · Vietnamese · Japanese</div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n">VB1B</span>Listen and repeat.</div>
+      <div class="audio-row"><div class="yt-audio" data-video="unit1" data-start="" data-end="">🔊 VB1.01</div></div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n extra">+</span>Complete the sentences.</div>
+      <div class="grid-2">
+        <ul class="list">
+          <li><span class="num">1</span>I'm from Spain. I'm <input class="fi" data-a="Spanish">.</li>
+          <li><span class="num">2</span>I'm from Japan. I'm <input class="fi" data-a="Japanese">.</li>
+          <li><span class="num">3</span>I'm from the UK. I'm <input class="fi" data-a="British">.</li>
+          <li><span class="num">4</span>I'm from Ukraine. I'm <input class="fi" data-a="Ukrainian">.</li>
+        </ul>
+        <ul class="list">
+          <li><span class="num">5</span>I'm Italian. I'm from <input class="fi" data-a="Italy">.</li>
+          <li><span class="num">6</span>You're Polish. You're from <input class="fi" data-a="Poland">.</li>
+          <li><span class="num">7</span>You're French. You're from <input class="fi" data-a="France">.</li>
+          <li><span class="num">8</span>I'm Chinese. I'm from <input class="fi" data-a="China">.</li>
+        </ul>
+      </div>
+      <div class="btns">
+        <button class="btn btn-check" onclick="check(this)">Check</button>
+        <button class="btn btn-hint" onclick="tg('h-co2')">Підказка</button>
+        <button class="btn btn-ans" onclick="tg('a-co2')">Show answers</button>
+      </div>
+      <div class="reveal hint" id="h-co2">Після <b>from</b> ставимо країну (from Spain). Без from ставимо національність (I'm Spanish). Обидва слова пишуться з великої літери.</div>
+      <div class="reveal ans" id="a-co2">1 Spanish · 2 Japanese · 3 British · 4 Ukrainian · 5 Italy · 6 Poland · 7 France · 8 China</div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n">7</span>Guess the city! Choose a country and a city. Your teacher guesses.</div>
+      <div class="box box-mint">
+        <span class="model">A: Where are you from?</span><br>
+        <span class="model">B: I'm from Japan.</span><br>
+        <span class="model">A: Oh, you're Japanese. Are you from Tokyo?</span><br>
+        <span class="model">B: No, I'm not.</span><br>
+        <span class="model">A: Are you from Osaka?</span>
+      </div>
+    </div>
+
+    <div class="wordwall">
+      <div class="ww-lbl">Game</div>
+      <iframe src="" allowfullscreen></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 13. SPEAKING ═══ -->
+<div class="phase c-speak">
+  <div class="phase-head" onclick="toggle(this)">
+    <div class="ph-stripe"></div><div class="ph-num">13</div>
+    <div class="ph-title"><h2>Speaking · Introduce yourself</h2><div style="display:flex;align-items:center;gap:10px;"><span class="pbadge">speaking</span><span class="arrow">▼</span></div></div>
+  </div>
+  <div class="phase-body">
+    <div class="grid-2">
+      <div class="ex">
+        <div class="ex-title"><span class="n">1</span>Introduce yourself. Use the phrases.</div>
+        <div class="box box-olive">
+          <span class="model">Good morning / Hello. Nice to meet you.</span><br>
+          <span class="model">I'm … / My name is …</span><br>
+          <span class="model">I'm from … in …</span><br>
+          <span class="model">I'm … (years old).</span><br>
+          <span class="model">I'm a student.</span><br>
+          <span class="model">Bye! / See you!</span>
+        </div>
+      </div>
+      <div class="ex">
+        <div class="ex-title"><span class="n">2</span>Answer your teacher's questions.</div>
+        <div class="speak-q">What's your name?</div>
+        <div class="speak-q">Where are you from? Where in Ukraine?</div>
+        <div class="speak-q">Are you from Kyiv?</div>
+        <div class="speak-q">How old are you? Are you 18?</div>
+        <div class="speak-q">Are you a student? Are you a teacher?</div>
+      </div>
+    </div>
+    <div class="ex">
+      <div class="ex-title"><span class="n">3</span>Role-play. Say hello, say your name, country and city. Then say goodbye.</div>
+      <div class="speak-q">1. It's 9 a.m. You meet a new teacher at university.</div>
+      <div class="speak-q">2. It's 7 p.m. You meet a student from Italy on a video call.</div>
+      <div class="speak-q">3. It's 11 p.m. You say goodbye to a friend.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 14. WRITING ═══ -->
+<div class="phase c-write">
+  <div class="phase-head" onclick="toggle(this)">
+    <div class="ph-stripe"></div><div class="ph-num">14</div>
+    <div class="ph-title"><h2>Writing · A chat message</h2><div style="display:flex;align-items:center;gap:10px;"><span class="pbadge">writing</span><span class="arrow">▼</span></div></div>
+  </div>
+  <div class="phase-body">
+    <div class="grid-2">
+      <div class="ex">
+        <div class="ex-title"><span class="n">8A</span>Read the chat. Are Berna and Carmen friends?</div>
+        <div class="chat">
+          <div class="msg"><div class="avatar av-a">B</div><div><div class="who">berna2001</div><div class="txt">Hi, I'm <b>Berna</b> Sadik. I'm <b>Turkish</b>.</div></div></div>
+          <div class="msg"><div class="avatar av-b">C</div><div><div class="who">Cgarcia2002</div><div class="txt">Hi, Berna, <b>I</b>'m Carmen. Are you in Turkey now?</div></div></div>
+          <div class="msg"><div class="avatar av-a">B</div><div><div class="who">berna2001</div><div class="txt">No, I'm not. I'm in <b>London</b>. <b>Where</b> are you from?</div></div></div>
+          <div class="msg"><div class="avatar av-b">C</div><div><div class="who">Cgarcia2002</div><div class="txt">I'm from Madrid in <b>Spain</b>.</div></div></div>
+        </div>
+        <div class="cq" style="margin-top:10px;">
+          <div class="opts"><button class="opt" onclick="pick(this)">Yes, they are.</button><button class="opt" data-ok="1" onclick="pick(this)">No, they aren't. They're new.</button></div>
+        </div>
+      </div>
+      <div class="ex">
+        <div class="ex-title"><span class="n">WB1A</span>Match the rules (1–6) with the words in bold.</div>
+        <div class="sub">We use capital letters for:</div>
+        <ul class="list">
+          <li><span class="num">1</span>the first word in a sentence. <input class="fi"></li>
+          <li><span class="num">2</span><i>I</i>. <input class="fi"></li>
+          <li><span class="num">3</span>the name of a person. <input class="fi"></li>
+          <li><span class="num">4</span>a city. <input class="fi"></li>
+          <li><span class="num">5</span>a country. <input class="fi"></li>
+          <li><span class="num">6</span>a nationality. <input class="fi"></li>
+        </ul>
+        <div class="btns"><button class="btn btn-ans" onclick="tg('a-w1')">Show answers</button></div>
+        <div class="reveal ans" id="a-w1">1 Where · 2 I'm · 3 Berna · 4 London · 5 Spain · 6 Turkish</div>
+      </div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n">WB1B</span>Choose the correct words to complete the rules.</div>
+      <div class="cq">
+        <div class="q">1. We use a full stop (.) …</div>
+        <div class="opts"><button class="opt" data-ok="1" onclick="pick(this)">at the end of a sentence</button><button class="opt" onclick="pick(this)">in the middle of a sentence</button></div>
+      </div>
+      <div class="cq">
+        <div class="q">2. We use a question mark (?) at the end of a …</div>
+        <div class="opts"><button class="opt" onclick="pick(this)">sentence</button><button class="opt" data-ok="1" onclick="pick(this)">question</button></div>
+      </div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n">WB1C</span>Correct the mistakes with capital letters, full stops and question marks.</div>
+      <div class="sub">There are eleven mistakes with capital letters and five with full stops or question marks.</div>
+      <ul class="list">
+        <li><span class="num">1</span>hi, i'm martín → <input class="fi wide" data-strict="1" data-a="Hi, I'm Martín.|Hi, I'm Martin."></li>
+        <li><span class="num">2</span>where are you from → <input class="fi wide" data-strict="1" data-a="Where are you from?"></li>
+        <li><span class="num">3</span>i'm from mexico → <input class="fi wide" data-strict="1" data-a="I'm from Mexico."></li>
+        <li><span class="num">4</span>are you american → <input class="fi wide" data-strict="1" data-a="Are you American?"></li>
+        <li><span class="num">5</span>yes, but i'm in australia now → <input class="fi wide" data-strict="1" data-a="Yes, but I'm in Australia now."></li>
+      </ul>
+      <div class="btns">
+        <button class="btn btn-check" onclick="check(this)">Check</button>
+        <button class="btn btn-ans" onclick="tg('a-w2')">Show answers</button>
+      </div>
+      <div class="reveal ans" id="a-w2">1 Hi, I'm Martín. · 2 Where are you from? · 3 I'm from Mexico. · 4 Are you American? · 5 Yes, but I'm in Australia now.</div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-title"><span class="n">WB2</span>Write a chat message to introduce yourself. Your teacher replies.</div>
+      <textarea class="wa" placeholder="Hi, I'm …"></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 15. REVIEW + HW ═══ -->
+<div class="phase c-extra">
+  <div class="phase-head" onclick="toggle(this)">
+    <div class="ph-stripe"></div><div class="ph-num">15</div>
+    <div class="ph-title"><h2>Quick quiz · Lesson 2</h2><div style="display:flex;align-items:center;gap:10px;"><span class="pbadge">review</span><span class="arrow">▼</span></div></div>
+  </div>
+  <div class="phase-body">
+    <div class="ex">
+      <div class="cq"><div class="q">1. ___ 17 years old.</div><div class="opts"><button class="opt" onclick="pick(this)">My</button><button class="opt" data-ok="1" onclick="pick(this)">I'm</button><button class="opt" onclick="pick(this)">I</button></div></div>
+      <div class="cq"><div class="q">2. Are you from Lviv? — Yes, I ___.</div><div class="opts"><button class="opt" onclick="pick(this)">'m</button><button class="opt" onclick="pick(this)">are</button><button class="opt" data-ok="1" onclick="pick(this)">am</button></div></div>
+      <div class="cq"><div class="q">3. ___ you a student?</div><div class="opts"><button class="opt" data-ok="1" onclick="pick(this)">Are</button><button class="opt" onclick="pick(this)">Am</button><button class="opt" onclick="pick(this)">You</button></div></div>
+      <div class="cq"><div class="q">4. I'm ___ from Poland.</div><div class="opts"><button class="opt" onclick="pick(this)">no</button><button class="opt" data-ok="1" onclick="pick(this)">not</button><button class="opt" onclick="pick(this)">aren't</button></div></div>
+      <div class="cq"><div class="q">5. Where ___ from?</div><div class="opts"><button class="opt" onclick="pick(this)">you are</button><button class="opt" onclick="pick(this)">are you are</button><button class="opt" data-ok="1" onclick="pick(this)">are you</button></div></div>
+      <div class="cq"><div class="q">6. I'm from Ukraine. I'm ___.</div><div class="opts"><button class="opt" onclick="pick(this)">Ukraine</button><button class="opt" data-ok="1" onclick="pick(this)">Ukrainian</button><button class="opt" onclick="pick(this)">Ukrainish</button></div></div>
+      <div class="cq"><div class="q">7. 11 p.m., you go home: </div><div class="opts"><button class="opt" onclick="pick(this)">Good evening!</button><button class="opt" data-ok="1" onclick="pick(this)">Good night!</button><button class="opt" onclick="pick(this)">Good morning!</button></div></div>
+      <div class="cq"><div class="q">8. ___ name is Oleh.</div><div class="opts"><button class="opt" data-ok="1" onclick="pick(this)">My</button><button class="opt" onclick="pick(this)">I'm</button><button class="opt" onclick="pick(this)">Me</button></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="phase c-hw">
+  <div class="phase-head" onclick="toggle(this)">
+    <div class="ph-stripe"></div><div class="ph-num">HW</div>
+    <div class="ph-title"><h2>Homework · Lesson 2</h2><div style="display:flex;align-items:center;gap:10px;"><span class="pbadge">homework</span><span class="arrow">▼</span></div></div>
+  </div>
+  <div class="phase-body">
+    <div class="ex">
+      <div class="ex-title"><span class="n">1</span>Write 5–6 sentences about you: name, age, country, city, university.</div>
+      <textarea class="wa" placeholder="Hello! My name is … I'm …"></textarea>
+    </div>
+    <div class="ex">
+      <div class="ex-title"><span class="n">2</span>Write five questions with <i>Are you …?</i> for your teacher.</div>
+      <textarea class="wa" placeholder="Are you from …?"></textarea>
+    </div>
+  </div>
+</div>
+
+</div><!-- .wrap -->
+
+<footer>Speakout A1 · Lead-in &amp; Unit 1A · Hello</footer>
+
+<script>
+/* ── YouTube audio compilations: paste the video ID (11 characters after watch?v=) ── */
+const AUDIO = {
+  leadin: 'mtTW-XrdLZc',   // Lead-in tracks: L.01–L.05, VB.L.01, VB.L.02
+  unit1:  'mtTW-XrdLZc'    // Unit 1 tracks: 1.01, 1.02, VB1.01
+};
+
+function toggle(h){h.parentElement.classList.toggle('collapsed');}
+function tg(id){document.getElementById(id).classList.toggle('show');}
+
+function norm(s,strict){
+  s=s.replace(/[’‘`]/g,"'").replace(/\s+/g,' ').trim();
+  if(strict) return s;
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
+}
+function check(btn){
+  const ex=btn.closest('.ex');
+  ex.querySelectorAll('input.fi[data-a]').forEach(i=>{
+    const strict=i.hasAttribute('data-strict');
+    const v=norm(i.value,strict);
+    i.classList.remove('ok','bad');
+    if(!v) return;
+    const ok=i.dataset.a.split('|').some(a=>norm(a,strict)===v);
+    i.classList.add(ok?'ok':'bad');
+  });
+}
+function pick(b){
+  const q=b.closest('.cq');
+  q.querySelectorAll('.opt').forEach(o=>o.classList.remove('ok','bad'));
+  b.classList.add(b.dataset.ok?'ok':'bad');
+}
+
+/* build audio players */
+document.querySelectorAll('.yt-audio').forEach(el=>{
+  const id=AUDIO[el.dataset.video];
+  const s=el.dataset.start, e=el.dataset.end;
+  if(id && s!==''){
+    el.innerHTML='<iframe loading="lazy" src="https://www.youtube.com/embed/'+id+'?start='+s+(e?'&end='+e:'')+'&rel=0" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    el.classList.add('ready');
+  }
+});
+
+/* hide empty Wordwall slots */
+document.querySelectorAll('.wordwall').forEach(w=>{
+  const f=w.querySelector('iframe');
+  if(!f || !f.getAttribute('src')) w.style.display='none';
+});
+</script>
+</body>
+</html>
